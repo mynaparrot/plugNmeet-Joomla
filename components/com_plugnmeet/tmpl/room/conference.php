@@ -16,7 +16,8 @@ defined('_JEXEC') or die;
 $app        = Factory::getApplication();
 $jsFiles    = [];
 $cssFiles   = [];
-$assetsPath = $this->params->get("plugnmeet_server_url") . "/assets";
+$serverUrl  = $this->params->get("plugnmeet_server_url");
+$assetsPath = $serverUrl . "/assets";
 
 try
 {
@@ -25,6 +26,13 @@ try
     $jsFiles  = $files->getJSFiles();
     $cssFiles = $files->getCSSFiles();
     
+    // Prefer values returned by the API; fall back only when omitted.
+    if (!empty($files->getServerUrl()))
+    {
+        $serverUrl = $files->getServerUrl();
+    }
+
+    $assetsPath = $serverUrl . "/assets";
     if (!empty($files->getStaticAssetsPath()))
     {
         $assetsPath = $files->getStaticAssetsPath();
@@ -81,7 +89,7 @@ foreach ($cssFiles as $file)
     <meta http-equiv="X-UA-Compatible" content="IE=edge"/>
     <meta name="viewport" content="width=device-width,initial-scale=1"/>
     <title><?php echo $this->item->room_title; ?></title>
-    <?php echo $cssTagsPreload . $jsTagsPreload . $cssTags . $this->getGlobalVariables(); ?>
+    <?php echo $cssTagsPreload . $jsTagsPreload . $cssTags . $this->getGlobalVariables($serverUrl, $assetsPath); ?>
 </head>
 <body>
 <div id="plugNmeet-app"></div>
