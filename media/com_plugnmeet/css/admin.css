@@ -64,3 +64,33 @@
     color: #6b7280;
     font-size: 12px;
 }
+
+/* Knowledge sources: selected entries, media picker and manual URL entry */
+.pnm-knowledge-list {
+    margin-bottom: 8px;
+}
+
+.pnm-knowledge-list:empty {
+    display: none;
+}
+
+.pnm-knowledge-link {
+    overflow-wrap: anywhere;
+}
+
+.pnm-knowledge-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.pnm-knowledge-actions .input-group {
+    flex: 1 1 20rem;
+}
+
+.pnm-knowledge-frame {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}

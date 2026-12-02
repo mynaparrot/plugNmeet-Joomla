@@ -44,7 +44,6 @@ $roomMode = PlugnmeetHelper::getRoomMode(array('room_mode' => $formRoomMode));
 
 $this->getDocument()->addScriptOptions('plugnmeet.admin', array(
     'aiPresets'              => array_map(static fn($preset) => $preset['prompt'], PlugnmeetHelper::getAiAgentPresets()),
-    'allowWebFetchGlobal'    => !empty($params->get('ai_allow_web_fetch_global', 0)),
     'avatarEnabledGlobal'    => !empty($params->get('ai_avatar_enabled_global', 0)),
     'hasMcpServers'          => PlugnmeetHelper::hasEnabledMcpServer(),
     'maxConcurrentLimit'     => max(1, (int) $params->get('ai_max_concurrent_sessions_limit', 10)),

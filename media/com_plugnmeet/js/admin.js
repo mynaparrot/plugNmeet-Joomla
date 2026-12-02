@@ -193,20 +193,12 @@ window.Joomla = window.Joomla || {};
                 visible = false;
             }
 
-            if ((rowHasField(row, 'allow_web_fetch') || rowHasField(row, 'allowed_knowledge_urls')) && !options.allowWebFetchGlobal) {
-                visible = false;
-            }
-
             if (rowHasField(row, 'enable_mcp_servers') && !options.hasMcpServers) {
                 visible = false;
             }
 
-            if (visible && rowHasField(row, 'allowed_knowledge_urls')) {
-                const webFetch = aiField('allow_web_fetch');
-
-                visible = !!webFetch && webFetch.value === '1';
-            }
-
+            // Knowledge sources stay available even when the per-room web fetch
+            // toggle is off: adding a source turns that toggle on (see add()).
             if (visible && rowHasField(row, 'avatar][max_avatar_minutes')) {
                 const avatarEnabled = aiField('avatar][is_enabled');
 
@@ -293,6 +285,216 @@ window.Joomla = window.Joomla || {};
         updateActivityRuleQuotas();
     };
 
+    const initKnowledgeSources = () => {
+        const containers = document.querySelectorAll('.pnm-knowledge-sources');
+
+        if (!containers.length || !Joomla.getOptions) {
+            return;
+        }
+
+        const knowledgeOptions = Joomla.getOptions('plugnmeet.knowledge', {});
+        const messages = knowledgeOptions.messages || {};
+        const allowed = (knowledgeOptions.extensions || []).map((ext) => String(ext).toLowerCase());
+        const textAllowed = (knowledgeOptions.textExtensions || []).map((ext) => String(ext).toLowerCase());
+        const max = knowledgeOptions.max || 20;
+        const maxBytesFor = (extension) => (textAllowed.indexOf(extension) > -1
+            ? (knowledgeOptions.maxTextBytes || 0)
+            : (knowledgeOptions.maxBytes || 0));
+        const { rootFull = '' } = Joomla.getOptions('system.paths', {});
+        let active = null;
+
+        const notify = (message) => {
+            if (message) {
+                Joomla.renderMessages({ error: [message] });
+            }
+        };
+
+        const toAbsolute = (value) => (/^https?:\/\//i.test(value)
+            ? value.replace(/^http:\/\//i, 'https://')
+            : rootFull.replace(/^http:\/\//i, 'https://') + value.replace(/^\/+/, ''));
+
+        const extensionOf = (url) => {
+            const name = url.split('#')[0].split('?')[0].split('/').pop();
+
+            return name.indexOf('.') > -1 ? name.split('.').pop().toLowerCase() : '';
+        };
+
+        // Resolves the real URL and size of a media manager file for the active adapter.
+        const resolveMediaFile = (path) => {
+            const url = new URL(knowledgeOptions.mediaApi, window.location.origin);
+            url.searchParams.append('task', 'api.files');
+            url.searchParams.append('url', true);
+            url.searchParams.append('path', path);
+            url.searchParams.append('mediatypes', '0,1,2,3');
+            url.searchParams.append(Joomla.getOptions('csrf.token'), 1);
+
+            return fetch(url, { headers: { 'Content-Type': 'application/json' } })
+                .then((response) => response.json())
+                .then((data) => (data && data.data && data.data[0]) || null);
+        };
+
+        document.addEventListener('onMediaFileSelected', (event) => {
+            const detail = event.detail || {};
+
+            if (!active || detail.type !== 'file' || !detail.path) {
+                return;
+            }
+
+            if (detail.extension && allowed.indexOf(String(detail.extension).toLowerCase()) === -1) {
+                notify(messages.extension);
+
+                return;
+            }
+
+            resolveMediaFile(detail.path)
+                .then((file) => {
+                    if (!file || !file.url) {
+                        return;
+                    }
+
+                    const extension = extensionOf(file.url) || String(detail.extension || '').toLowerCase();
+                    const maxBytes = maxBytesFor(extension);
+
+                    if (maxBytes && Number(file.size) > maxBytes) {
+                        notify(messages.size);
+
+                        return;
+                    }
+
+                    if (active) {
+                        active.add(file.url);
+                    }
+                })
+                .catch(() => notify(messages.invalid));
+        });
+
+        containers.forEach((container) => {
+            const input = container.querySelector('.pnm-knowledge-value');
+            const list = container.querySelector('.pnm-knowledge-list');
+            const empty = container.querySelector('.pnm-knowledge-empty');
+            const urlInput = container.querySelector('.pnm-knowledge-url');
+            const modalId = container.dataset.mediaModal;
+
+            const entries = () => input.value.split('\n').map((url) => url.trim()).filter((url) => url !== '');
+
+            const render = (items) => {
+                list.textContent = '';
+
+                items.forEach((url) => {
+                    const item = document.createElement('li');
+                    item.className = 'list-group-item d-flex justify-content-between align-items-center';
+                    const link = document.createElement('a');
+                    link.href = url;
+                    link.target = '_blank';
+                    link.rel = 'noopener noreferrer';
+                    link.className = 'pnm-knowledge-link';
+                    link.textContent = url;
+                    const remove = document.createElement('button');
+                    remove.type = 'button';
+                    remove.className = 'btn btn-sm btn-link text-danger';
+                    remove.innerHTML = '<span class="icon-times" aria-hidden="true"></span>';
+                    remove.setAttribute('aria-label', Joomla.Text._('JACTION_DELETE'));
+                    remove.addEventListener('click', () => save(entries().filter((entry) => entry !== url)));
+                    item.append(link, remove);
+                    list.appendChild(item);
+                });
+
+                if (empty) {
+                    empty.classList.toggle('d-none', items.length > 0);
+                }
+            };
+
+            const save = (items) => {
+                input.value = items.join('\n');
+                render(items);
+            };
+
+            const add = (value) => {
+                const trimmed = String(value || '').trim();
+
+                if (!trimmed) {
+                    return;
+                }
+
+                const url = toAbsolute(trimmed);
+
+                if (!/^https:\/\/[^/]+/i.test(url)) {
+                    notify(messages.invalid);
+
+                    return;
+                }
+
+                const extension = extensionOf(url);
+
+                if (extension !== '' && allowed.indexOf(extension) === -1) {
+                    notify(messages.extension);
+
+                    return;
+                }
+
+                const items = entries();
+
+                if (items.indexOf(url) > -1) {
+                    return;
+                }
+
+                if (items.length >= max) {
+                    notify(messages.limit);
+
+                    return;
+                }
+
+                // Adding a knowledge source implies web fetch for this room.
+                const webFetch = aiField('allow_web_fetch');
+
+                if (webFetch && webFetch.value !== '1') {
+                    webFetch.value = '1';
+                    webFetch.dispatchEvent(new Event('change', { bubbles: true }));
+                }
+
+                save(items.concat(url));
+            };
+
+            container.querySelector('.pnm-knowledge-select').addEventListener('click', () => {
+                const modalEl = document.getElementById(modalId);
+                const frame = modalEl && modalEl.querySelector('.pnm-knowledge-frame');
+
+                if (!modalEl || !frame || !window.bootstrap) {
+                    return;
+                }
+
+                if (!frame.getAttribute('src')) {
+                    frame.setAttribute('src', frame.dataset.src);
+                }
+
+                active = { add };
+                window.bootstrap.Modal.getOrCreateInstance(modalEl).show();
+            });
+
+            document.addEventListener('hidden.bs.modal', (event) => {
+                if (event.target === document.getElementById(modalId)) {
+                    active = null;
+                }
+            });
+
+            const addButton = container.querySelector('.pnm-knowledge-add');
+
+            addButton.addEventListener('click', () => {
+                add(urlInput.value);
+                urlInput.value = '';
+            });
+
+            urlInput.addEventListener('keydown', (event) => {
+                if (event.key === 'Enter') {
+                    event.preventDefault();
+                    addButton.click();
+                }
+            });
+
+            save(entries());
+        });
+    };
+
     const init = () => {
         options = Joomla.getOptions ? Joomla.getOptions('plugnmeet.admin', {}) : {};
         i18n = options.i18n || {};
@@ -303,6 +505,7 @@ window.Joomla = window.Joomla || {};
         }
 
         updateRoomModeUi();
+        initKnowledgeSources();
 
         document.addEventListener('change', (event) => {
             const target = event.target;

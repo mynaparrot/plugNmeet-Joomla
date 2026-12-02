@@ -329,11 +329,11 @@ class RoomModel extends AdminModel
 
 		$ai['activity_rules'] = $rules;
 
-		if (empty($params->get('ai_allow_web_fetch_global', 0)))
-		{
-			$ai['allow_web_fetch'] = 0;
-			unset($ai['allowed_knowledge_urls']);
-		}
+		$knowledgeSources = PlugnmeetHelper::normalizeKnowledgeSources($ai['allowed_knowledge_urls'] ?? '');
+
+		// Reading knowledge sources requires the web fetch capability.
+		$ai['allow_web_fetch']        = empty($knowledgeSources) ? (int) !empty($ai['allow_web_fetch']) : 1;
+		$ai['allowed_knowledge_urls'] = $knowledgeSources;
 
 		$insights['ai_agent_features']      = $ai;
 		$room_metadata['insights_features'] = $insights;

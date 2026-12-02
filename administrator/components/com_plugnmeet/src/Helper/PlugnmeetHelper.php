@@ -14,12 +14,19 @@ defined('_JEXEC') or die;
 use Joomla\CMS\Component\ComponentHelper;
 use Joomla\CMS\Factory;
 use Joomla\CMS\Language\Text;
+use Joomla\CMS\Uri\Uri;
 use Joomla\CMS\User\UserHelper;
 use Joomla\Database\DatabaseInterface;
 use Joomla\Registry\Registry;
 
 class PlugnmeetHelper
 {
+	public const KNOWLEDGE_SOURCE_EXTENSIONS      = array('pdf', 'doc', 'docx', 'xls', 'xlsx', 'ppt', 'pptx', 'png', 'jpg', 'jpeg', 'webp', 'txt', 'md');
+	public const KNOWLEDGE_SOURCE_TEXT_EXTENSIONS = array('txt', 'md');
+	public const KNOWLEDGE_SOURCE_MAX_ENTRIES     = 20;
+	public const KNOWLEDGE_SOURCE_MAX_BYTES       = 10485760;
+	public const KNOWLEDGE_SOURCE_MAX_TEXT_BYTES  = 262144;
+
 	public static $roomMetadataItems = array("room_mode", "room_features", "recording_features", "chat_features", "shared_note_pad_features", "whiteboard_features", "external_media_player_features", "waiting_room_features", "breakout_room_features", "display_external_link_features", "ingress_features", "end_to_end_encryption_features", "insights_features", "polls_features", "sip_dial_in_features", "external_broadcasting_features", "default_lock_settings", "advanced_settings");
 
 	public static function getActions()
@@ -261,16 +268,8 @@ class PlugnmeetHelper
 			$ai[$key] = !isset($ai[$key]) || !empty($ai[$key]);
 		}
 
-		if (!empty($settings['ai_allow_web_fetch_global']) && !empty($ai['allow_web_fetch']))
-		{
-			$ai['allow_web_fetch']        = true;
-			$ai['allowed_knowledge_urls'] = self::parseUrlList($ai['allowed_knowledge_urls'] ?? '');
-		}
-		else
-		{
-			$ai['allow_web_fetch']        = false;
-			$ai['allowed_knowledge_urls'] = array();
-		}
+		$ai['allowed_knowledge_urls'] = self::parseUrlList($ai['allowed_knowledge_urls'] ?? '');
+		$ai['allow_web_fetch']        = $ai['allowed_knowledge_urls'] !== array() || !empty($ai['allow_web_fetch']);
 
 		$ai['topic_anchor_interval_turns'] = (int) max(3, min(12, (int) ($ai['topic_anchor_interval_turns'] ?? 6)));
 		$speaking_rate                     = (float) ($ai['speaking_rate'] ?? 1.0);
@@ -521,6 +520,123 @@ class PlugnmeetHelper
 		}
 
 		return array_slice(array_values(array_unique($list)), 0, $max_items);
+	}
+
+	/**
+	 * Normalizes the knowledge sources of an AI agent room: media manager selections and
+	 * manually entered URLs are turned into absolute https URLs and validated.
+	 */
+	public static function normalizeKnowledgeSources($value): array
+	{
+		$items   = is_array($value) ? $value : preg_split('/[\r\n]+/', (string) $value);
+		$urls    = array();
+		$dropped = 0;
+
+		foreach ($items as $item)
+		{
+			$url = self::knowledgeSourceUrl((string) $item);
+
+			if ($url === '' || in_array($url, $urls, true))
+			{
+				continue;
+			}
+
+			if (count($urls) >= self::KNOWLEDGE_SOURCE_MAX_ENTRIES || !self::isValidKnowledgeSource($url))
+			{
+				$dropped++;
+				continue;
+			}
+
+			$urls[] = $url;
+		}
+
+		if ($dropped > 0)
+		{
+			Factory::getApplication()->enqueueMessage(
+				Text::sprintf('COM_PLUGNMEET_KNOWLEDGE_SOURCES_REJECTED', $dropped),
+				'warning'
+			);
+		}
+
+		return $urls;
+	}
+
+	/**
+	 * Turns a media manager selection or a manually entered URL into an absolute https URL.
+	 */
+	public static function knowledgeSourceUrl(string $value): string
+	{
+		$value = trim(explode('#', trim($value))[0]);
+
+		if ($value === '')
+		{
+			return '';
+		}
+
+		if (preg_match('#^https?://#i', $value))
+		{
+			return preg_replace('#^http://#i', 'https://', $value);
+		}
+
+		// Media manager paths look like "local-images:/folder/file.pdf".
+		if (preg_match('#^([a-z0-9-]+):/(.+)$#i', $value, $match))
+		{
+			$value = preg_replace('#^local-#i', '', strtolower($match[1])) . '/' . $match[2];
+		}
+
+		return rtrim(preg_replace('#^http://#i', 'https://', Uri::root()), '/') . '/' . ltrim($value, '/');
+	}
+
+	private static function isValidKnowledgeSource(string $url): bool
+	{
+		if (!preg_match('#^https://[^/]+#i', $url))
+		{
+			return false;
+		}
+
+		$extension = strtolower(pathinfo((string) parse_url($url, PHP_URL_PATH), PATHINFO_EXTENSION));
+
+		// URLs without a file extension are treated as web pages.
+		if ($extension === '')
+		{
+			return true;
+		}
+
+		if (!in_array($extension, self::KNOWLEDGE_SOURCE_EXTENSIONS, true))
+		{
+			return false;
+		}
+
+		$size = self::getKnowledgeSourceSize($url);
+
+		return $size === null || $size <= self::knowledgeSourceMaxBytes($extension);
+	}
+
+	/**
+	 * TXT and MD sources are capped by the download limit of the server.
+	 */
+	public static function knowledgeSourceMaxBytes(string $extension): int
+	{
+		return in_array(strtolower($extension), self::KNOWLEDGE_SOURCE_TEXT_EXTENSIONS, true)
+			? self::KNOWLEDGE_SOURCE_MAX_TEXT_BYTES
+			: self::KNOWLEDGE_SOURCE_MAX_BYTES;
+	}
+
+	/**
+	 * Returns the size of a source hosted on this site, or null when it cannot be checked locally.
+	 */
+	private static function getKnowledgeSourceSize(string $url): ?int
+	{
+		$root = rtrim(preg_replace('#^http://#i', 'https://', Uri::root()), '/');
+
+		if (!str_starts_with($url, $root . '/'))
+		{
+			return null;
+		}
+
+		$file = JPATH_ROOT . '/' . ltrim(substr($url, strlen($root)), '/');
+
+		return is_file($file) ? (int) filesize($file) : null;
 	}
 
 	private static function parseUrlList($value): array

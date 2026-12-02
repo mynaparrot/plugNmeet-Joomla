@@ -700,6 +700,13 @@
                        max="120"
                        label="COM_PLUGNMEET_AI_AGENT_MAX_SESSION_MINUTES_LABEL"
                        description="COM_PLUGNMEET_AI_AGENT_MAX_SESSION_MINUTES_DES"/>
+                <field type="spacer" name="ai_knowledge_hr" hr="true"/>
+                <field type="spacer" name="ai_knowledge_label" label="COM_PLUGNMEET_AI_SECTION_KNOWLEDGE_SOURCES"/>
+                <field type="KnowledgeSources"
+                       name="allowed_knowledge_urls"
+                       filter="string"
+                       addfieldprefix="Mynaparrot\Component\Plugnmeet\Administrator\Field"
+                       label="COM_PLUGNMEET_AI_AGENT_ALLOWED_KNOWLEDGE_URLS_LABEL"/>
                 <field type="spacer" name="ai_voice_hr" hr="true"/>
                 <field type="spacer" name="ai_voice_label" label="COM_PLUGNMEET_AI_SECTION_LANGUAGE_VOICE"/>
                 <field type="text"
@@ -783,11 +790,6 @@
                     <option value="0">COM_PLUGNMEET_NO</option>
                     <option value="1">COM_PLUGNMEET_YES</option>
                 </field>
-                <field type="textarea"
-                       name="allowed_knowledge_urls"
-                       rows="3"
-                       label="COM_PLUGNMEET_AI_AGENT_ALLOWED_KNOWLEDGE_URLS_LABEL"
-                       description="COM_PLUGNMEET_AI_AGENT_ALLOWED_KNOWLEDGE_URLS_DES"/>
                 <field type="list"
                        name="enable_mcp_servers"
                        default="1"
