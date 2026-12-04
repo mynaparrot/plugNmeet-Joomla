@@ -223,110 +223,6 @@ $chipGroups = array(
 		</div>
 	</div>
 
-	<?php if (!empty($ai['has_speech_evaluation'])) : ?>
-		<div class="card plugnmeet-ai-card">
-			<div class="card-body">
-				<h3 class="plugnmeet-ai-heading"><?php echo Text::_('COM_PLUGNMEET_AI_SUMMARY_SPEECH_EVALUATION'); ?></h3>
-
-				<p class="plugnmeet-ai-text">
-					<?php echo Text::sprintf('COM_PLUGNMEET_AI_SUMMARY_SPEECH_SUMMARY_LINE', (int) $ai['speech_total_evaluations'], (int) $ai['speech_average_score']); ?>
-					<?php if ('' !== $ai['speech_overall_verdict']) : ?>
-						<span class="badge <?php echo $e($ai['speech_verdict_badge_class']); ?>"><?php echo $e($ai['speech_overall_verdict']); ?></span>
-					<?php endif; ?>
-				</p>
-
-				<?php if (!empty($ai['speech_languages'])) : ?>
-					<div class="plugnmeet-ai-chip-group">
-						<span class="plugnmeet-ai-chip-label"><?php echo Text::_('COM_PLUGNMEET_AI_SUMMARY_SPEECH_LANGUAGES'); ?></span>
-						<?php foreach ($ai['speech_languages'] as $language) : ?>
-							<span class="badge bg-secondary"><?php echo $e($language); ?></span>
-						<?php endforeach; ?>
-					</div>
-				<?php endif; ?>
-
-				<?php if (!empty($ai['has_speech_recurring_issues'])) : ?>
-					<div class="table-responsive">
-						<table class="table table-striped align-middle plugnmeet-ai-table">
-							<thead>
-							<tr>
-								<th scope="col"><?php echo Text::_('COM_PLUGNMEET_AI_SUMMARY_SPEECH_SEGMENT'); ?></th>
-								<th scope="col"><?php echo Text::_('COM_PLUGNMEET_AI_SUMMARY_SPEECH_HEARD'); ?></th>
-								<th scope="col"><?php echo Text::_('COM_PLUGNMEET_AI_SUMMARY_SPEECH_EXPECTED'); ?></th>
-								<th scope="col"><?php echo Text::_('COM_PLUGNMEET_AI_SUMMARY_SPEECH_TIP'); ?></th>
-								<th scope="col" class="text-center"><?php echo Text::_('COM_PLUGNMEET_AI_SUMMARY_SPEECH_OCCURRENCES'); ?></th>
-							</tr>
-							</thead>
-							<tbody>
-							<?php foreach ($ai['speech_recurring_issues'] as $issue) : ?>
-								<tr>
-									<td><?php echo $e($issue['segment']); ?></td>
-									<td><?php echo $e($issue['heard']); ?></td>
-									<td><?php echo $e($issue['expected']); ?></td>
-									<td><?php echo $e($issue['tip']); ?></td>
-									<td class="text-center"><?php echo (int) $issue['occurrences']; ?></td>
-								</tr>
-							<?php endforeach; ?>
-							</tbody>
-						</table>
-					</div>
-				<?php endif; ?>
-
-				<?php if (!empty($ai['has_speech_attempts'])) : ?>
-					<div class="table-responsive">
-						<table class="table table-striped align-middle plugnmeet-ai-table">
-							<thead>
-							<tr>
-								<th scope="col"><?php echo Text::_('COM_PLUGNMEET_AI_SUMMARY_STUDENT'); ?></th>
-								<th scope="col"><?php echo Text::_('COM_PLUGNMEET_AI_SUMMARY_SPEECH_LANGUAGE'); ?></th>
-								<th scope="col"><?php echo Text::_('COM_PLUGNMEET_AI_SUMMARY_SPEECH_EXPECTED_TEXT'); ?></th>
-								<th scope="col"><?php echo Text::_('COM_PLUGNMEET_AI_SUMMARY_SPEECH_PHONETIC_HEARD'); ?></th>
-								<th scope="col"><?php echo Text::_('COM_PLUGNMEET_AI_SUMMARY_SPEECH_INTENDED_TEXT'); ?></th>
-								<th scope="col" class="text-center"><?php echo Text::_('COM_PLUGNMEET_AI_SUMMARY_SPEECH_SCORE'); ?></th>
-								<th scope="col"><?php echo Text::_('COM_PLUGNMEET_AI_SUMMARY_SPEECH_VERDICT'); ?></th>
-								<th scope="col"><?php echo Text::_('COM_PLUGNMEET_AI_SUMMARY_NOTES'); ?></th>
-							</tr>
-							</thead>
-							<tbody>
-							<?php foreach ($ai['speech_attempts'] as $ai_attempt) : ?>
-								<tr>
-									<td><?php echo $e($ai_attempt['name']); ?></td>
-									<td><?php echo $e($ai_attempt['language']); ?></td>
-									<td><?php echo $e($ai_attempt['expected_text']); ?></td>
-									<td><?php echo $e($ai_attempt['phonetic_heard']); ?></td>
-									<td><?php echo $e($ai_attempt['intended_text']); ?></td>
-									<td class="text-center"><?php echo (int) $ai_attempt['pronunciation_score']; ?></td>
-									<td>
-										<?php if ('' !== $ai_attempt['verdict']) : ?>
-											<span class="badge <?php echo $e($ai_attempt['verdict_badge_class']); ?>"><?php echo $e($ai_attempt['verdict']); ?></span>
-										<?php else : ?>
-											—
-										<?php endif; ?>
-									</td>
-									<td>
-										<?php foreach ($ai_attempt['pronunciation_issues'] as $issue) : ?>
-											<div><?php echo $e($issue['segment']); ?> (<?php echo $e($issue['heard']); ?> &rarr; <?php echo $e($issue['expected']); ?>): <?php echo $e($issue['tip']); ?></div>
-										<?php endforeach; ?>
-										<?php foreach ($ai_attempt['grammar_issues'] as $grammarIssue) : ?>
-											<div><?php echo $e($grammarIssue); ?></div>
-										<?php endforeach; ?>
-										<?php if (empty($ai_attempt['pronunciation_issues']) && empty($ai_attempt['grammar_issues'])) : ?>
-											—
-										<?php endif; ?>
-									</td>
-								</tr>
-							<?php endforeach; ?>
-							</tbody>
-						</table>
-					</div>
-				<?php endif; ?>
-
-				<?php if (empty($ai['has_speech_recurring_issues']) && empty($ai['has_speech_attempts'])) : ?>
-					<p class="plugnmeet-ai-empty"><?php echo Text::_('COM_PLUGNMEET_AI_SUMMARY_NO_DATA'); ?></p>
-				<?php endif; ?>
-			</div>
-		</div>
-	<?php endif; ?>
-
 	<div class="card plugnmeet-ai-card">
 		<div class="card-body">
 			<h3 class="plugnmeet-ai-heading"><?php echo Text::_('COM_PLUGNMEET_AI_SUMMARY_PROGRESS_LOG'); ?></h3>
@@ -403,17 +299,23 @@ $chipGroups = array(
 							<th scope="col" class="text-center"><?php echo Text::_('COM_PLUGNMEET_AI_SUMMARY_PROMPT_TOKENS'); ?></th>
 							<th scope="col" class="text-center"><?php echo Text::_('COM_PLUGNMEET_AI_SUMMARY_COMPLETION_TOKENS'); ?></th>
 							<th scope="col" class="text-center"><?php echo Text::_('COM_PLUGNMEET_AI_SUMMARY_TOTAL_TOKENS'); ?></th>
+							<?php if (!empty($ai['has_usage_audio'])) : ?>
+								<th scope="col" class="text-center"><?php echo Text::_('COM_PLUGNMEET_AI_SUMMARY_BILLED_AUDIO'); ?></th>
+							<?php endif; ?>
 							<th scope="col" class="text-center"><?php echo Text::_('COM_PLUGNMEET_AI_SUMMARY_ESTIMATED_COST'); ?></th>
 						</tr>
 						</thead>
 						<tbody>
 						<?php foreach ($ai['usage_rows'] as $row) : ?>
 							<tr>
-								<td><?php echo $e($row['role']); ?></td>
+								<td><?php echo $e($row['role_label']); ?></td>
 								<td class="text-center"><?php echo number_format((int) $row['prompt_tokens']); ?></td>
 								<td class="text-center"><?php echo number_format((int) $row['completion_tokens']); ?></td>
 								<td class="text-center"><?php echo number_format((int) $row['total_tokens']); ?></td>
-								<td class="text-center"><?php echo number_format((float) $row['cost'], 4); ?></td>
+								<?php if (!empty($ai['has_usage_audio'])) : ?>
+									<td class="text-center"><?php echo $e($row['audio_formatted'] ?: '—'); ?></td>
+								<?php endif; ?>
+								<td class="text-center"><?php echo $e($row['cost']); ?></td>
 							</tr>
 						<?php endforeach; ?>
 						</tbody>
@@ -423,6 +325,9 @@ $chipGroups = array(
 							<td class="text-center"><?php echo number_format((int) $ai['total_input_tokens']); ?></td>
 							<td class="text-center"><?php echo number_format((int) $ai['total_output_tokens']); ?></td>
 							<td class="text-center"><?php echo number_format((int) $ai['total_tokens']); ?></td>
+							<?php if (!empty($ai['has_usage_audio'])) : ?>
+								<td class="text-center"><?php echo $e($ai['usage_total_audio_formatted']); ?></td>
+							<?php endif; ?>
 							<td class="text-center"><?php echo $e($ai['total_estimated_cost']); ?></td>
 						</tr>
 						</tfoot>
@@ -430,6 +335,14 @@ $chipGroups = array(
 				</div>
 			<?php else : ?>
 				<p class="plugnmeet-ai-empty"><?php echo Text::_('COM_PLUGNMEET_AI_SUMMARY_NO_DATA'); ?></p>
+			<?php endif; ?>
+
+			<?php if (!empty($ai['has_grand_total'])) : ?>
+				<p class="mb-1"><strong><?php echo Text::_('COM_PLUGNMEET_AI_SUMMARY_GRAND_TOTAL'); ?>:</strong> <?php echo $e($ai['grand_total_estimated_cost']); ?></p>
+			<?php endif; ?>
+
+			<?php if (!empty($ai['has_unpriced_usage'])) : ?>
+				<p class="text-muted small mb-0"><?php echo Text::_('COM_PLUGNMEET_AI_SUMMARY_BILLING_NOTE_TEXT'); ?></p>
 			<?php endif; ?>
 		</div>
 	</div>

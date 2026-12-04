@@ -77,6 +77,54 @@ endif;
     </table>
 </div>
 
+<?php if (!empty($this->artifact->hasUsageBreakdown)) : ?>
+    <div class="p-4 gy-5">
+        <h2><?php echo Text::_('COM_PLUGNMEET_AI_SUMMARY_USAGE_BREAKDOWN'); ?></h2>
+        <div class="table-responsive">
+            <table class="table table-striped align-middle plugnmeet-ai-table">
+                <thead>
+                <tr>
+                    <th scope="col"><?php echo Text::_('COM_PLUGNMEET_AI_SUMMARY_ROLE'); ?></th>
+                    <th scope="col" class="text-center"><?php echo Text::_('COM_PLUGNMEET_AI_SUMMARY_PROMPT_TOKENS'); ?></th>
+                    <th scope="col" class="text-center"><?php echo Text::_('COM_PLUGNMEET_AI_SUMMARY_COMPLETION_TOKENS'); ?></th>
+                    <th scope="col" class="text-center"><?php echo Text::_('COM_PLUGNMEET_AI_SUMMARY_TOTAL_TOKENS'); ?></th>
+                    <?php if (!empty($this->artifact->usageBreakdownHasAudio)) : ?>
+                        <th scope="col" class="text-center"><?php echo Text::_('COM_PLUGNMEET_AI_SUMMARY_BILLED_AUDIO'); ?></th>
+                    <?php endif; ?>
+                </tr>
+                </thead>
+                <tbody>
+                <?php foreach ($this->artifact->usageBreakdown as $row) : ?>
+                    <tr>
+                        <td><?php echo $this->escape($row['role_label']); ?></td>
+                        <td class="text-center"><?php echo number_format((int) $row['prompt_tokens']); ?></td>
+                        <td class="text-center"><?php echo number_format((int) $row['completion_tokens']); ?></td>
+                        <td class="text-center"><?php echo number_format((int) $row['total_tokens']); ?></td>
+                        <?php if (!empty($this->artifact->usageBreakdownHasAudio)) : ?>
+                            <td class="text-center"><?php echo $this->escape($row['audio_formatted'] ?: '—'); ?></td>
+                        <?php endif; ?>
+                    </tr>
+                <?php endforeach; ?>
+                </tbody>
+                <tfoot>
+                <tr class="plugnmeet-ai-total-row">
+                    <th scope="row"><?php echo Text::_('COM_PLUGNMEET_AI_SUMMARY_TOTAL'); ?></th>
+                    <td class="text-center"><?php echo number_format((int) $this->artifact->usageBreakdownTotals['prompt_tokens']); ?></td>
+                    <td class="text-center"><?php echo number_format((int) $this->artifact->usageBreakdownTotals['completion_tokens']); ?></td>
+                    <td class="text-center"><?php echo number_format((int) $this->artifact->usageBreakdownTotals['total_tokens']); ?></td>
+                    <?php if (!empty($this->artifact->usageBreakdownHasAudio)) : ?>
+                        <td class="text-center"><?php echo $this->escape($this->artifact->usageBreakdownTotals['audio_formatted']); ?></td>
+                    <?php endif; ?>
+                </tr>
+                </tfoot>
+            </table>
+        </div>
+        <?php if (!empty($this->artifact->hasUsageBillingNote)) : ?>
+            <p class="text-muted small"><?php echo Text::_('COM_PLUGNMEET_AI_SUMMARY_BILLING_NOTE_TEXT'); ?></p>
+        <?php endif; ?>
+    </div>
+<?php endif; ?>
+
 <?php if ($this->artifact->isAnalytics && $this->artifact->analytics) : ?>
     <div class="p-4 gy-5">
         <h2><?php echo Text::_('COM_PLUGNMEET_ARTIFACT_ROOM_ANALYTICS'); ?></h2>

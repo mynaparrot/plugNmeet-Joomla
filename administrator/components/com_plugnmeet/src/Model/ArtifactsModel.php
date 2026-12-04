@@ -211,6 +211,12 @@ class ArtifactsModel extends BaseDatabaseModel
 		$output->isMeetingSummary   = $info->getType() === RoomArtifactType::MEETING_SUMMARY;
 		$output->isAiSessionSummary = $isAiSessionSummary;
 
+		$output->hasUsageBreakdown      = false;
+		$output->usageBreakdown         = array();
+		$output->usageBreakdownHasAudio = false;
+		$output->usageBreakdownTotals   = array();
+		$output->hasUsageBillingNote    = false;
+
 		$details   = array();
 		$details[] = array('label' => Text::_('COM_PLUGNMEET_ARTIFACTS_ARTIFACT_ID'), 'value' => $info->getArtifactId());
 		$details[] = array('label' => Text::_('COM_PLUGNMEET_ANALYTICS_ROOM_ID'), 'value' => $info->getRoomId());
@@ -248,21 +254,43 @@ class ArtifactsModel extends BaseDatabaseModel
 			{
 				$usage     = $metadata->getTokenUsage();
 				$details[] = array('label' => Text::_('COM_PLUGNMEET_ARTIFACT_TOKEN_USAGE'), 'value' => $usage->getTotalTokens());
-				$details[] = array('label' => Text::_('COM_PLUGNMEET_ARTIFACT_ESTIMATED_COST'), 'value' => number_format($usage->getTotalTokensEstimatedCost(), 4));
+				$details[] = array(
+					'label' => Text::_('COM_PLUGNMEET_ARTIFACT_ESTIMATED_COST'),
+					'value' => $usage->hasTotalTokensEstimatedCost()
+						? number_format($usage->getTotalTokensEstimatedCost(), 4)
+						: Text::_('COM_PLUGNMEET_AI_COST_INCLUDED'),
+				);
+
+				$breakdown                      = $this->buildUsageBreakdown((array) $usage->getBreakdown());
+				$output->hasUsageBreakdown      = $breakdown['has_rows'];
+				$output->usageBreakdown         = $breakdown['rows'];
+				$output->usageBreakdownHasAudio = $breakdown['has_audio'];
+				$output->usageBreakdownTotals   = $breakdown['totals'];
+				$output->hasUsageBillingNote    = !$usage->hasTotalTokensEstimatedCost();
 			}
 
 			if ($metadata->hasDurationUsage())
 			{
 				$usage     = $metadata->getDurationUsage();
 				$details[] = array('label' => Text::_('COM_PLUGNMEET_ARTIFACT_DURATION_USAGE'), 'value' => $usage->getDurationSec() . 's');
-				$details[] = array('label' => Text::_('COM_PLUGNMEET_ARTIFACT_ESTIMATED_COST'), 'value' => number_format($usage->getDurationSecEstimatedCost(), 4));
+				$details[] = array(
+					'label' => Text::_('COM_PLUGNMEET_ARTIFACT_ESTIMATED_COST'),
+					'value' => $usage->hasDurationSecEstimatedCost()
+						? number_format($usage->getDurationSecEstimatedCost(), 4)
+						: Text::_('COM_PLUGNMEET_AI_COST_INCLUDED'),
+				);
 			}
 
 			if ($metadata->hasCharacterCountUsage())
 			{
 				$usage     = $metadata->getCharacterCountUsage();
 				$details[] = array('label' => Text::_('COM_PLUGNMEET_ARTIFACT_CHARACTER_COUNT_USAGE'), 'value' => $usage->getTotalCharacters());
-				$details[] = array('label' => Text::_('COM_PLUGNMEET_ARTIFACT_ESTIMATED_COST'), 'value' => number_format($usage->getTotalCharactersEstimatedCost(), 4));
+				$details[] = array(
+					'label' => Text::_('COM_PLUGNMEET_ARTIFACT_ESTIMATED_COST'),
+					'value' => $usage->hasTotalCharactersEstimatedCost()
+						? number_format($usage->getTotalCharactersEstimatedCost(), 4)
+						: Text::_('COM_PLUGNMEET_AI_COST_INCLUDED'),
+				);
 			}
 		}
 
@@ -320,6 +348,77 @@ class ArtifactsModel extends BaseDatabaseModel
 		$helper = new AnalyticsHelper($artifactId);
 
 		return $helper->generateXlsxFile();
+	}
+
+	private function buildUsageBreakdown(array $breakdown): array
+	{
+		$labels = array(
+			'session'     => Text::_('COM_PLUGNMEET_AI_USAGE_ROLE_SESSION'),
+			'delegation'  => Text::_('COM_PLUGNMEET_AI_USAGE_ROLE_DELEGATION'),
+			'summary'     => Text::_('COM_PLUGNMEET_AI_USAGE_ROLE_SUMMARY'),
+			'speech_eval' => Text::_('COM_PLUGNMEET_AI_USAGE_ROLE_SPEECH_EVAL'),
+			'vision'      => Text::_('COM_PLUGNMEET_AI_USAGE_ROLE_VISION'),
+		);
+
+		$rows       = array();
+		$prompt     = 0;
+		$completion = 0;
+		$audioMs    = 0;
+
+		foreach ($labels as $role => $label)
+		{
+			$rowPrompt     = (int) ($breakdown[$role . '_prompt_tokens'] ?? 0);
+			$rowCompletion = (int) ($breakdown[$role . '_completion_tokens'] ?? 0);
+			$rowAudio      = 0;
+
+			if ('session' === $role)
+			{
+				$rowAudio = (int) ($breakdown['audio_millis'] ?? 0);
+			}
+			elseif ('speech_eval' === $role)
+			{
+				$rowAudio = (int) ($breakdown['speech_eval_audio_millis'] ?? 0);
+			}
+
+			if ($rowPrompt < 1 && $rowCompletion < 1 && $rowAudio < 1)
+			{
+				continue;
+			}
+
+			$rows[] = array(
+				'role_label'        => $label,
+				'prompt_tokens'     => $rowPrompt,
+				'completion_tokens' => $rowCompletion,
+				'total_tokens'      => $rowPrompt + $rowCompletion,
+				'has_audio'         => $rowAudio > 0,
+				'audio_formatted'   => $rowAudio > 0 ? $this->formatUsageAudio($rowAudio) : '',
+			);
+
+			$prompt     += $rowPrompt;
+			$completion += $rowCompletion;
+			$audioMs    += $rowAudio;
+		}
+
+		return array(
+			'rows'      => $rows,
+			'has_rows'  => !empty($rows),
+			'has_audio' => $audioMs > 0,
+			'totals'    => array(
+				'prompt_tokens'     => $prompt,
+				'completion_tokens' => $completion,
+				'total_tokens'      => $prompt + $completion,
+				'audio_formatted'   => $audioMs > 0 ? $this->formatUsageAudio($audioMs) : '',
+			),
+		);
+	}
+
+	private function formatUsageAudio(int $millis): string
+	{
+		$seconds = max(1, intdiv($millis, 1000));
+		$minutes = intdiv($seconds, 60);
+		$rest    = $seconds % 60;
+
+		return $minutes > 0 ? sprintf('%dm %ds', $minutes, $rest) : sprintf('%ds', $rest);
 	}
 
 	private function formatTypeName(int $type)
