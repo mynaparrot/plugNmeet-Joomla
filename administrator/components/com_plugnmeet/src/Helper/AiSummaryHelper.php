@@ -85,6 +85,7 @@ class AiSummaryHelper
 		$workspace    = (array) ($summary['workspace_activity'] ?? array());
 		$continuation = (array) ($summary['continuation'] ?? array());
 		$avatarUsage  = (array) ($summary['avatar_usage'] ?? array());
+		$speech       = (array) ($summary['speech_evaluation'] ?? array());
 
 		$exUserId       = (string) ($userInfo['ex_user_id'] ?? '');
 		$internalUserId = (string) ($userInfo['user_id'] ?? '');
@@ -124,6 +125,53 @@ class AiSummaryHelper
 				'notes'              => (string) ($entry['notes'] ?? ''),
 			);
 		}
+
+		$speechRecurringIssues = array();
+
+		foreach ((array) ($speech['recurring_issues'] ?? array()) as $issue)
+		{
+			$speechRecurringIssues[] = array(
+				'segment'     => (string) ($issue['segment'] ?? ''),
+				'heard'       => (string) ($issue['heard'] ?? ''),
+				'expected'    => (string) ($issue['expected'] ?? ''),
+				'tip'         => (string) ($issue['tip'] ?? ''),
+				'occurrences' => (int) ($issue['occurrences'] ?? 0),
+			);
+		}
+
+		$speechAttempts = array();
+
+		foreach ((array) ($speech['attempts'] ?? array()) as $attempt)
+		{
+			$rawVerdict = (string) ($attempt['verdict'] ?? '');
+
+			$pronunciationIssues = array();
+
+			foreach ((array) ($attempt['pronunciation_issues'] ?? array()) as $issue)
+			{
+				$pronunciationIssues[] = array(
+					'segment'  => (string) ($issue['segment'] ?? ''),
+					'heard'    => (string) ($issue['heard'] ?? ''),
+					'expected' => (string) ($issue['expected'] ?? ''),
+					'tip'      => (string) ($issue['tip'] ?? ''),
+				);
+			}
+
+			$speechAttempts[] = array(
+				'name'                 => '' !== (string) ($attempt['name'] ?? '') ? (string) $attempt['name'] : (string) ($attempt['user_id'] ?? ''),
+				'language'             => (string) ($attempt['language'] ?? ''),
+				'expected_text'        => (string) ($attempt['expected_text'] ?? ''),
+				'phonetic_heard'       => (string) ($attempt['phonetic_heard'] ?? ''),
+				'intended_text'        => (string) ($attempt['intended_text'] ?? ''),
+				'pronunciation_score'  => (int) ($attempt['pronunciation_score'] ?? 0),
+				'verdict'              => ucfirst(str_replace('_', ' ', $rawVerdict)),
+				'verdict_badge_class'  => $this->speechVerdictBadgeClass($rawVerdict),
+				'pronunciation_issues' => $pronunciationIssues,
+				'grammar_issues'       => array_values((array) ($attempt['grammar_issues'] ?? array())),
+			);
+		}
+
+		$speechOverallVerdict = (string) ($speech['overall_verdict'] ?? '');
 
 		$toolsUsed = array();
 
@@ -199,6 +247,17 @@ class AiSummaryHelper
 			'quiz_accuracy'             => (int) ($quiz['accuracy_percent'] ?? 0),
 			'quiz_questions'            => $quizQuestions,
 
+			'has_speech_evaluation'     => !empty($speech),
+			'speech_total_evaluations'  => (int) ($speech['total_evaluations'] ?? 0),
+			'speech_average_score'      => max(0, min(100, (int) ($speech['average_pronunciation_score'] ?? 0))),
+			'speech_overall_verdict'    => ucfirst(str_replace('_', ' ', $speechOverallVerdict)),
+			'speech_verdict_badge_class' => $this->speechVerdictBadgeClass($speechOverallVerdict),
+			'speech_languages'          => array_values((array) ($speech['languages'] ?? array())),
+			'has_speech_recurring_issues' => !empty($speechRecurringIssues),
+			'speech_recurring_issues'   => $speechRecurringIssues,
+			'has_speech_attempts'       => !empty($speechAttempts),
+			'speech_attempts'           => $speechAttempts,
+
 			'has_progress_log'          => !empty($progressLog),
 			'progress_log'              => $progressLog,
 			'has_workspace'             => !empty($toolsUsed)
@@ -250,6 +309,7 @@ class AiSummaryHelper
 
 		$this->formatOverviewXlsx($spreadsheet->getActiveSheet(), $headerStyle, $data);
 		$this->formatQuizXlsx($spreadsheet->createSheet(), $headerStyle, $data);
+		$this->formatSpeechXlsx($spreadsheet->createSheet(), $headerStyle, $data);
 		$this->formatProgressLogXlsx($spreadsheet->createSheet(), $headerStyle, $data);
 		$this->formatUsageXlsx($spreadsheet->createSheet(), $headerStyle, $data);
 
@@ -306,6 +366,14 @@ class AiSummaryHelper
 			$rows[Text::_('COM_PLUGNMEET_AI_SUMMARY_QUIZZES')]         = $data['quiz_total'] ?? 0;
 			$rows[Text::_('COM_PLUGNMEET_AI_SUMMARY_CORRECT_RESPONSES')] = $data['quiz_correct'] ?? 0;
 			$rows[Text::_('COM_PLUGNMEET_AI_SUMMARY_ACCURACY')]        = ((int) ($data['quiz_accuracy'] ?? 0)) . '%';
+		}
+
+		if (!empty($data['has_speech_evaluation']))
+		{
+			$rows[Text::_('COM_PLUGNMEET_AI_SUMMARY_SPEECH_EVALUATIONS')]       = $data['speech_total_evaluations'] ?? 0;
+			$rows[Text::_('COM_PLUGNMEET_AI_SUMMARY_SPEECH_AVERAGE_SCORE')]     = $data['speech_average_score'] ?? 0;
+			$rows[Text::_('COM_PLUGNMEET_AI_SUMMARY_SPEECH_OVERALL_VERDICT')]   = $data['speech_overall_verdict'] ?? '';
+			$rows[Text::_('COM_PLUGNMEET_AI_SUMMARY_SPEECH_LANGUAGES')]         = implode(', ', (array) ($data['speech_languages'] ?? array()));
 		}
 
 		if (!empty($data['has_avatar_usage']))
@@ -366,6 +434,122 @@ class AiSummaryHelper
 			$sheet->getCell('E' . $rowIndex)->setValue(
 				$question['passed'] ? Text::_('COM_PLUGNMEET_YES') : Text::_('COM_PLUGNMEET_NO')
 			);
+			$rowIndex++;
+		}
+	}
+
+	private function formatSpeechXlsx($sheet, $headerStyle, array $data)
+	{
+		if (empty($data['has_speech_evaluation']))
+		{
+			return;
+		}
+
+		$this->setSheetTitle($sheet, Text::_('COM_PLUGNMEET_AI_SHEET_SPEECH'));
+
+		$sheet->getColumnDimension('A')->setWidth(28);
+		$sheet->getColumnDimension('B')->setWidth(16);
+		$sheet->getColumnDimension('C')->setWidth(40);
+		$sheet->getColumnDimension('D')->setWidth(30);
+		$sheet->getColumnDimension('E')->setWidth(30);
+		$sheet->getColumnDimension('F')->setWidth(12);
+		$sheet->getColumnDimension('G')->setWidth(20);
+		$sheet->getColumnDimension('H')->setWidth(50);
+		$sheet->getColumnDimension('I')->setWidth(50);
+
+		$rowIndex    = 1;
+		$hasAttempts = !empty($data['has_speech_attempts']);
+
+		if ($hasAttempts)
+		{
+			$headers = array(
+				Text::_('COM_PLUGNMEET_AI_SUMMARY_STUDENT'),
+				Text::_('COM_PLUGNMEET_AI_SUMMARY_SPEECH_LANGUAGE'),
+				Text::_('COM_PLUGNMEET_AI_SUMMARY_SPEECH_EXPECTED_TEXT'),
+				Text::_('COM_PLUGNMEET_AI_SUMMARY_SPEECH_PHONETIC_HEARD'),
+				Text::_('COM_PLUGNMEET_AI_SUMMARY_SPEECH_INTENDED_TEXT'),
+				Text::_('COM_PLUGNMEET_AI_SUMMARY_SPEECH_SCORE'),
+				Text::_('COM_PLUGNMEET_AI_SUMMARY_SPEECH_VERDICT'),
+				Text::_('COM_PLUGNMEET_AI_SUMMARY_SPEECH_PRONUNCIATION_ISSUES'),
+				Text::_('COM_PLUGNMEET_AI_SUMMARY_SPEECH_GRAMMAR_ISSUES'),
+			);
+
+			foreach ($headers as $index => $title)
+			{
+				$sheet->getCell(chr(65 + $index) . $rowIndex)->setValue($title);
+			}
+
+			$sheet->getStyle('A' . $rowIndex . ':I' . $rowIndex)->applyFromArray($headerStyle);
+
+			$rowIndex++;
+
+			foreach ((array) ($data['speech_attempts'] ?? array()) as $attempt)
+			{
+				$pronunciationItems = array();
+
+				foreach ((array) ($attempt['pronunciation_issues'] ?? array()) as $issue)
+				{
+					$pronunciationItems[] = $issue['segment'] . ' (' . $issue['heard'] . ' → ' . $issue['expected'] . '): ' . $issue['tip'];
+				}
+
+				$grammarItems = array();
+
+				foreach ((array) ($attempt['grammar_issues'] ?? array()) as $grammarIssue)
+				{
+					$grammarItems[] = (string) $grammarIssue;
+				}
+
+				$sheet->getCell('A' . $rowIndex)->setValue($attempt['name']);
+				$sheet->getCell('B' . $rowIndex)->setValue($attempt['language']);
+				$sheet->getCell('C' . $rowIndex)->setValue($attempt['expected_text']);
+				$sheet->getCell('D' . $rowIndex)->setValue($attempt['phonetic_heard']);
+				$sheet->getCell('E' . $rowIndex)->setValue($attempt['intended_text']);
+				$sheet->getCell('F' . $rowIndex)->setValue((int) $attempt['pronunciation_score']);
+				$sheet->getCell('G' . $rowIndex)->setValue($attempt['verdict']);
+				$sheet->getCell('H' . $rowIndex)->setValue(implode('; ', $pronunciationItems));
+				$sheet->getCell('I' . $rowIndex)->setValue(implode('; ', $grammarItems));
+				$rowIndex++;
+			}
+		}
+
+		if (empty($data['has_speech_recurring_issues']))
+		{
+			return;
+		}
+
+		if ($hasAttempts)
+		{
+			$rowIndex++;
+		}
+
+		$sheet->getCell('A' . $rowIndex)->setValue(Text::_('COM_PLUGNMEET_AI_SUMMARY_SPEECH_RECURRING_ISSUES'));
+		$sheet->getStyle('A' . $rowIndex . ':E' . $rowIndex)->getFont()->setBold(true);
+		$rowIndex++;
+
+		$issueHeaders = array(
+			Text::_('COM_PLUGNMEET_AI_SUMMARY_SPEECH_SEGMENT'),
+			Text::_('COM_PLUGNMEET_AI_SUMMARY_SPEECH_HEARD'),
+			Text::_('COM_PLUGNMEET_AI_SUMMARY_SPEECH_EXPECTED'),
+			Text::_('COM_PLUGNMEET_AI_SUMMARY_SPEECH_TIP'),
+			Text::_('COM_PLUGNMEET_AI_SUMMARY_SPEECH_OCCURRENCES'),
+		);
+
+		foreach ($issueHeaders as $index => $title)
+		{
+			$sheet->getCell(chr(65 + $index) . $rowIndex)->setValue($title);
+		}
+
+		$sheet->getStyle('A' . $rowIndex . ':E' . $rowIndex)->applyFromArray($headerStyle);
+
+		$rowIndex++;
+
+		foreach ((array) ($data['speech_recurring_issues'] ?? array()) as $issue)
+		{
+			$sheet->getCell('A' . $rowIndex)->setValue($issue['segment']);
+			$sheet->getCell('B' . $rowIndex)->setValue($issue['heard']);
+			$sheet->getCell('C' . $rowIndex)->setValue($issue['expected']);
+			$sheet->getCell('D' . $rowIndex)->setValue($issue['tip']);
+			$sheet->getCell('E' . $rowIndex)->setValue((int) $issue['occurrences']);
 			$rowIndex++;
 		}
 	}
@@ -593,6 +777,23 @@ class AiSummaryHelper
 
 			case 'beginner':
 			case 'developing':
+				return 'bg-warning text-dark';
+		}
+
+		return 'bg-secondary';
+	}
+
+	private function speechVerdictBadgeClass(string $verdict): string
+	{
+		switch (strtolower(trim($verdict)))
+		{
+			case 'native_like':
+				return 'bg-success';
+
+			case 'acceptable':
+				return 'bg-info text-dark';
+
+			case 'needs_practice':
 				return 'bg-warning text-dark';
 		}
 
