@@ -15,6 +15,7 @@ use Joomla\CMS\Component\ComponentHelper;
 use Joomla\CMS\Factory;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\MVC\Model\BaseDatabaseModel;
+use Mynaparrot\Component\Plugnmeet\Administrator\Helper\PlugnmeetHelper;
 use Mynaparrot\Component\Plugnmeet\Administrator\Helper\plugNmeetConnect;
 
 /**
@@ -82,7 +83,7 @@ class RecordingsModel extends BaseDatabaseModel
 		$res     = $connect->getRecordings(array($roomId), null, $from, $limit, $orderBy);
 
 		$output->status = $res->getStatus();
-		$output->msg    = $res->getMsg();
+		$output->msg    = PlugnmeetHelper::get_response_message($res);
 		if ($output->status)
 		{
 			$output->result = $res->getResult()->serializeToJsonString();
@@ -118,7 +119,7 @@ class RecordingsModel extends BaseDatabaseModel
 		$res     = $connect->getRecordingDownloadLink($recordingId);
 
 		$output->status = $res->getStatus();
-		$output->msg    = $res->getMsg();
+		$output->msg    = PlugnmeetHelper::get_response_message($res);
 		if ($res->getStatus())
 		{
 			$params      = ComponentHelper::getParams('com_plugnmeet');
@@ -156,7 +157,7 @@ class RecordingsModel extends BaseDatabaseModel
 		$res     = $connect->deleteRecording($recordingId);
 		if (!$res->getStatus())
 		{
-			$output->msg = $res->getMsg();
+			$output->msg = PlugnmeetHelper::get_response_message($res);
 
 			return $output;
 		}
@@ -202,7 +203,7 @@ class RecordingsModel extends BaseDatabaseModel
 		$res     = $connect->mergeRecordings($roomId, $recordings);
 
 		$output->status = $res->getStatus();
-		$output->msg    = $res->getMsg();
+		$output->msg    = PlugnmeetHelper::get_response_message($res);
 		if ($res->getStatus())
 		{
 			$output->msg = !empty($res->getMsg()) ? $res->getMsg() : Text::_('COM_PLUGNMEET_RECORDINGS_MERGE_SUCCESS');

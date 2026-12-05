@@ -38,7 +38,7 @@ class AnalyticsHelper
 
 		if (!$res->getStatus())
 		{
-			throw new Exception($res->getMsg());
+			throw new Exception(PlugnmeetHelper::get_response_message($res));
 		}
 
 		$params = ComponentHelper::getParams('com_plugnmeet');

@@ -175,7 +175,7 @@ class RoomModel extends ItemModel
 			$res     = $connect->isRoomActive($room_id);
 			if (!$res->getStatus())
 			{
-				$output->msg = $res->getMsg();
+				$output->msg = PlugnmeetHelper::get_response_message($res);
 
 				return $output;
 			}
@@ -233,7 +233,7 @@ class RoomModel extends ItemModel
 				$isRoomActive = $res->getStatus();
 				if (!$res->getStatus())
 				{
-					$output->msg = $res->getMsg();
+					$output->msg = PlugnmeetHelper::get_response_message($res);
 
 					return $output;
 				}
@@ -268,7 +268,7 @@ class RoomModel extends ItemModel
 				);
 				if (!$res->getStatus())
 				{
-					$output->msg = $res->getMsg();
+					$output->msg = PlugnmeetHelper::get_response_message($res);
 
 					return $output;
 				}
@@ -327,7 +327,7 @@ class RoomModel extends ItemModel
 			$res     = $connect->getRecordings(array($this->_item->room_id), null, $from, $limit, $orderBy);
 
 			$output->status = $res->getStatus();
-			$output->msg    = $res->getMsg();
+			$output->msg    = PlugnmeetHelper::get_response_message($res);
 			if ($output->status)
 			{
 				$output->result = $res->getResult()->serializeToJsonString();
@@ -371,7 +371,7 @@ class RoomModel extends ItemModel
 		$res     = $connect->getRecordingInfo($recordingId);
 		if (!$res->getStatus())
 		{
-			$output->msg = $res->getMsg();
+			$output->msg = PlugnmeetHelper::get_response_message($res);
 
 			return $output;
 		}
@@ -387,14 +387,14 @@ class RoomModel extends ItemModel
 		$res = $connect->getRecordingDownloadLink($recordingId);
 		if (!$res->getStatus())
 		{
-			$output->msg = $res->getMsg();
+			$output->msg = PlugnmeetHelper::get_response_message($res);
 
 			return $output;
 		}
 
 		$params         = ComponentHelper::getParams('com_plugnmeet');
 		$output->status = $res->getStatus();
-		$output->msg    = $res->getMsg();
+		$output->msg    = PlugnmeetHelper::get_response_message($res);
 		$serverUrl      = rtrim(trim((string) $params->get('plugnmeet_server_url', '')), '/');
 		$output->url    = sprintf('%s/download/recording/%s', $serverUrl, $res->getToken());
 
@@ -431,7 +431,7 @@ class RoomModel extends ItemModel
 		$res     = $connect->getRecordingInfo($recordingId);
 		if (!$res->getStatus())
 		{
-			$output->msg = $res->getMsg();
+			$output->msg = PlugnmeetHelper::get_response_message($res);
 
 			return $output;
 		}
@@ -447,7 +447,7 @@ class RoomModel extends ItemModel
 		$res = $connect->deleteRecording($recordingId);
 		if (!$res->getStatus())
 		{
-			$output->msg = $res->getMsg();
+			$output->msg = PlugnmeetHelper::get_response_message($res);
 
 			return $output;
 		}

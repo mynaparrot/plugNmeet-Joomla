@@ -658,4 +658,52 @@ class PlugnmeetHelper
 
 		return array_slice($urls, 0, 32);
 	}
+
+	private static $adminLanguageLoaded = false;
+
+	/**
+	 * Returns the localized message of a PlugNmeet API response.
+	 * Prefers the server msg_key when a matching language key exists.
+	 *
+	 * @param   object  $res  PlugNmeet response.
+	 *
+	 * @return  string
+	 */
+	public static function get_response_message($res): string
+	{
+		if (!is_object($res))
+		{
+			return '';
+		}
+
+		if (!$res->getStatus() && method_exists($res, 'getMsgKey'))
+		{
+			$msgKey = (string) $res->getMsgKey();
+
+			if ($msgKey !== '')
+			{
+				$constant = 'COM_PLUGNMEET_MSGKEY_' . strtoupper(preg_replace('/[^a-zA-Z0-9]+/', '_', $msgKey));
+				$text     = Text::_($constant);
+
+				if ($text === $constant)
+				{
+					// The frontend loads only its own language; pull the admin strings for these keys.
+					if (!self::$adminLanguageLoaded)
+					{
+						Factory::getApplication()->getLanguage()->load('com_plugnmeet', JPATH_ADMINISTRATOR);
+						self::$adminLanguageLoaded = true;
+					}
+
+					$text = Text::_($constant);
+				}
+
+				if ($text !== $constant)
+				{
+					return $text;
+				}
+			}
+		}
+
+		return $res->getMsg();
+	}
 }

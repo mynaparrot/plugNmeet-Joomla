@@ -19,6 +19,7 @@ use Joomla\CMS\MVC\Model\BaseDatabaseModel;
 use Joomla\CMS\Router\Route;
 use Mynaparrot\Component\Plugnmeet\Administrator\Helper\AiSummaryHelper;
 use Mynaparrot\Component\Plugnmeet\Administrator\Helper\AnalyticsHelper;
+use Mynaparrot\Component\Plugnmeet\Administrator\Helper\PlugnmeetHelper;
 use Mynaparrot\Component\Plugnmeet\Administrator\Helper\plugNmeetConnect;
 use Mynaparrot\PlugnmeetProto\RoomArtifactType;
 
@@ -67,7 +68,7 @@ class ArtifactsModel extends BaseDatabaseModel
 		$res     = $connect->getArtifacts(array($roomId), null, null, $from, $limit, $orderBy);
 
 		$output->status = $res->getStatus();
-		$output->msg    = $res->getMsg();
+		$output->msg    = PlugnmeetHelper::get_response_message($res);
 		if ($output->status)
 		{
 			$resultObj       = new \stdClass();
@@ -120,7 +121,7 @@ class ArtifactsModel extends BaseDatabaseModel
 		$res     = $connect->getArtifactDownloadToken($artifactId);
 
 		$output->status = $res->getStatus();
-		$output->msg    = $res->getMsg();
+		$output->msg    = PlugnmeetHelper::get_response_message($res);
 		if ($res->getStatus())
 		{
 			$params    = ComponentHelper::getParams('com_plugnmeet');
@@ -149,7 +150,7 @@ class ArtifactsModel extends BaseDatabaseModel
 		$res     = $connect->deleteArtifact($artifactId);
 		if (!$res->getStatus())
 		{
-			$output->msg = $res->getMsg();
+			$output->msg = PlugnmeetHelper::get_response_message($res);
 
 			return $output;
 		}
@@ -192,7 +193,7 @@ class ArtifactsModel extends BaseDatabaseModel
 
 		if (!$res->getStatus())
 		{
-			$output->msg = $res->getMsg();
+			$output->msg = PlugnmeetHelper::get_response_message($res);
 
 			return $output;
 		}
@@ -204,7 +205,7 @@ class ArtifactsModel extends BaseDatabaseModel
 		$isAiSessionSummary = $info->getType() === RoomArtifactType::AI_AGENT_SESSION_SUMMARY;
 
 		$output->status             = true;
-		$output->msg                = $res->getMsg();
+		$output->msg                = PlugnmeetHelper::get_response_message($res);
 		$output->artifactInfo       = $info;
 		$output->isFileBased        = $metadata !== null && $metadata->hasFileInfo();
 		$output->isAnalytics        = $info->getType() === RoomArtifactType::MEETING_ANALYTICS;
