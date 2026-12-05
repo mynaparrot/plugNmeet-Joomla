@@ -312,14 +312,16 @@ class PlugnmeetHelper
 				$avatar['provider'] = $avatar_provider;
 			}
 
-			if ($byok)
+			$avatar_id = mb_substr(trim((string) ($ai['avatar']['avatar_id'] ?? '')), 0, 256);
+
+			if ('' === $avatar_id && $byok)
 			{
 				$avatar_id = mb_substr(trim((string) ($settings['ai_avatar_id'] ?? '')), 0, 256);
+			}
 
-				if ('' !== $avatar_id)
-				{
-					$avatar['avatar_id'] = $avatar_id;
-				}
+			if ('' !== $avatar_id)
+			{
+				$avatar['avatar_id'] = $avatar_id;
 			}
 
 			if ($byok && '' !== trim((string) ($settings['ai_avatar_api_key'] ?? '')))

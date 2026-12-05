@@ -313,10 +313,16 @@ class RoomModel extends AdminModel
 		}
 		else
 		{
+			$avatar_id = mb_substr(trim((string) ($avatar['avatar_id'] ?? '')), 0, 256);
+
 			$ai['avatar'] = array(
-				'is_enabled'         => empty($avatar['is_enabled']) ? 0 : 1,
-				'max_avatar_minutes' => max(0, min(120, (int) ($avatar['max_avatar_minutes'] ?? 0))),
+				'is_enabled' => empty($avatar['is_enabled']) ? 0 : 1,
 			);
+
+			if ('' !== $avatar_id)
+			{
+				$ai['avatar']['avatar_id'] = $avatar_id;
+			}
 		}
 
 		$ai['topic_anchor_interval_turns'] = max(3, min(12, (int) ($ai['topic_anchor_interval_turns'] ?? 5)));

@@ -649,23 +649,6 @@
                            label="COM_PLUGNMEET_AI_AGENT_MAX_CONCURRENT_SESSIONS_LABEL"
                            description="COM_PLUGNMEET_AI_AGENT_MAX_CONCURRENT_SESSIONS_DES"/>
                 </fields>
-                <fields name="avatar">
-                    <field type="list"
-                           name="is_enabled"
-                           default="0"
-                           label="COM_PLUGNMEET_AI_AGENT_AVATAR_IS_ENABLED_LABEL"
-                           description="COM_PLUGNMEET_AI_AGENT_AVATAR_IS_ENABLED_DES">
-                        <option value="0">COM_PLUGNMEET_NO</option>
-                        <option value="1">COM_PLUGNMEET_YES</option>
-                    </field>
-                    <field type="number"
-                           name="max_avatar_minutes"
-                           default="0"
-                           min="0"
-                           max="120"
-                           label="COM_PLUGNMEET_AI_AGENT_MAX_AVATAR_MINUTES_LABEL"
-                           description="COM_PLUGNMEET_AI_AGENT_MAX_AVATAR_MINUTES_DES"/>
-                </fields>
                 <field type="list"
                        name="preset_template"
                        default="custom"
@@ -700,6 +683,28 @@
                        max="120"
                        label="COM_PLUGNMEET_AI_AGENT_MAX_SESSION_MINUTES_LABEL"
                        description="COM_PLUGNMEET_AI_AGENT_MAX_SESSION_MINUTES_DES"/>
+                <field type="spacer" name="ai_avatar_hr" hr="true" parentclass="pnm-ai-avatar-section"/>
+                <field type="spacer"
+                       name="ai_avatar_label"
+                       label="COM_PLUGNMEET_AI_SECTION_TALKING_AVATAR"
+                       description="COM_PLUGNMEET_AI_SECTION_TALKING_AVATAR_DESC"
+                       parentclass="pnm-ai-avatar-section"/>
+                <fields name="avatar">
+                    <field type="list"
+                           name="is_enabled"
+                           default="0"
+                           label="COM_PLUGNMEET_AI_AGENT_AVATAR_IS_ENABLED_LABEL"
+                           description="COM_PLUGNMEET_AI_AGENT_AVATAR_IS_ENABLED_DES">
+                        <option value="0">COM_PLUGNMEET_NO</option>
+                        <option value="1">COM_PLUGNMEET_YES</option>
+                    </field>
+                    <field type="text"
+                           name="avatar_id"
+                           maxlength="256"
+                           label="COM_PLUGNMEET_AI_AGENT_AVATAR_ID_LABEL"
+                           description="COM_PLUGNMEET_AI_AGENT_AVATAR_ID_DES"
+                           parentclass="pnm-ai-avatar-id"/>
+                </fields>
                 <field type="spacer" name="ai_knowledge_hr" hr="true"/>
                 <field type="spacer" name="ai_knowledge_label" label="COM_PLUGNMEET_AI_SECTION_KNOWLEDGE_SOURCES"/>
                 <field type="KnowledgeSources"

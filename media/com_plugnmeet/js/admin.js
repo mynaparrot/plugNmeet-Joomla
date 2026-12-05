@@ -189,7 +189,12 @@ window.Joomla = window.Joomla || {};
 
             let visible = agentOn;
 
-            if ((rowHasField(row, 'avatar][is_enabled') || rowHasField(row, 'avatar][max_avatar_minutes')) && !options.avatarEnabledGlobal) {
+            if (row.classList.contains('pnm-ai-avatar-section') && !options.avatarEnabledGlobal) {
+                visible = false;
+            }
+
+            if ((rowHasField(row, 'avatar][is_enabled')
+                || rowHasField(row, 'avatar][avatar_id')) && !options.avatarEnabledGlobal) {
                 visible = false;
             }
 
@@ -199,7 +204,7 @@ window.Joomla = window.Joomla || {};
 
             // Knowledge sources stay available even when the per-room web fetch
             // toggle is off: adding a source turns that toggle on (see add()).
-            if (visible && rowHasField(row, 'avatar][max_avatar_minutes')) {
+            if (visible && rowHasField(row, 'avatar][avatar_id')) {
                 const avatarEnabled = aiField('avatar][is_enabled');
 
                 visible = !!avatarEnabled && avatarEnabled.value === '1';
