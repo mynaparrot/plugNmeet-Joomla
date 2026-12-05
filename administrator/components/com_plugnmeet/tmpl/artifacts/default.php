@@ -52,6 +52,9 @@ use Joomla\CMS\Router\Route;
                     </tr>
                     </thead>
                     <tbody id="artifactListsBody" class="text-center">
+                    <tr>
+                        <td colspan="4"><?php echo Text::_('COM_PLUGNMEET_ARTIFACTS_SELECT_ROOM_REQUIRED'); ?></td>
+                    </tr>
                     </tbody>
                 </table>
 

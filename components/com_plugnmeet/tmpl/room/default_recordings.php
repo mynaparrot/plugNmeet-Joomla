@@ -13,6 +13,9 @@ use Joomla\CMS\Factory;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Uri\Uri;
 
+// The "no recordings" string lives in the admin language file.
+Factory::getApplication()->getLanguage()->load('com_plugnmeet', JPATH_ADMINISTRATOR);
+
 $user      = Factory::getApplication()->getIdentity();
 $assetName = sprintf("com_plugnmeet.room.%d", $this->item->id);
 ?>
@@ -43,6 +46,7 @@ $assetName = sprintf("com_plugnmeet.room.%d", $this->item->id);
 </div>
 
 <script type="application/javascript">
+    const NO_RECORDINGS = <?php echo json_encode(Text::_("COM_PLUGNMEET_RECORDINGS_NO_RECORDINGS")); ?>;
     const CAN_PLAY = <?php echo $user->authorise("recording.play", $assetName) ? 1 : 0 ?>;
     const CAN_DOWNLOAD = <?php echo $user->authorise("recording.download", $assetName) ? 1 : 0 ?>;
     const CAN_DELETE = <?php echo $user->authorise("recording.delete", $assetName) ? 1 : 0 ?>;
@@ -98,8 +102,8 @@ $assetName = sprintf("com_plugnmeet.room.%d", $this->item->id);
         }
         const result = JSON.parse(data.result);
         const recordings = result.recordingsList;
-        if (!recordings) {
-            showMessage('no recordings found');
+        if (!recordings || recordings.length === 0) {
+            showMessage(NO_RECORDINGS);
             return;
         }
         totalRecordings = result.totalRecordings;
@@ -271,7 +275,7 @@ $assetName = sprintf("com_plugnmeet.room.%d", $this->item->id);
     }
 
     const showMessage = (msg) => {
-        document.getElementById('recordingListsBody').innerHTML = "<tr><td colspan='4' class='text-center'>" + msg + "</td></tr>";
+        document.getElementById('recordingListsBody').innerHTML = "<tr><td colspan='5' class='text-center'>" + msg + "</td></tr>";
     }
 
     const sendRequest = async (formData) => {

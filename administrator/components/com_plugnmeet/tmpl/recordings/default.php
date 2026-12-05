@@ -62,6 +62,9 @@ use Joomla\CMS\Router\Route;
                         </tr>
                         </thead>
                         <tbody id="recordingListsBody" class="text-center">
+                        <tr>
+                            <td colspan="6"><?php echo Text::_('COM_PLUGNMEET_RECORDINGS_SELECT_ROOM_REQUIRED'); ?></td>
+                        </tr>
                         </tbody>
                     </table>
 
