@@ -7,12 +7,14 @@
     {
       "name": "com_plugnmeet.admin",
       "type": "style",
-      "uri": "com_plugnmeet/admin.css"
+      "uri": "com_plugnmeet/admin.css",
+      "version": "auto"
     },
     {
       "name": "com_plugnmeet.admin",
       "type": "script",
       "uri": "com_plugnmeet/admin.js",
+      "version": "auto",
       "dependencies": [
         "jquery"
       ],
@@ -23,22 +25,26 @@
     {
       "name": "com_plugnmeet.list",
       "type": "style",
-      "uri": "com_plugnmeet/list.css"
+      "uri": "com_plugnmeet/list.css",
+      "version": "auto"
     },
     {
       "name": "com_plugnmeet.room",
       "type": "style",
-      "uri": "com_plugnmeet/room.css"
+      "uri": "com_plugnmeet/room.css",
+      "version": "auto"
     },
     {
       "name": "com_plugnmeet.recordings",
       "type": "style",
-      "uri": "com_plugnmeet/recordings.css"
+      "uri": "com_plugnmeet/recordings.css",
+      "version": "auto"
     },
     {
       "name": "com_plugnmeet.recordings",
       "type": "script",
       "uri": "com_plugnmeet/recordings.js",
+      "version": "auto",
       "attributes": {
         "defer": true
       }
@@ -46,12 +52,14 @@
     {
       "name": "com_plugnmeet.artifacts",
       "type": "style",
-      "uri": "com_plugnmeet/artifacts.css"
+      "uri": "com_plugnmeet/artifacts.css",
+      "version": "auto"
     },
     {
       "name": "com_plugnmeet.artifacts",
       "type": "script",
       "uri": "com_plugnmeet/artifacts.js",
+      "version": "auto",
       "attributes": {
         "defer": true
       }
