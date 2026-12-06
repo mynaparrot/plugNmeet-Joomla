@@ -95,10 +95,11 @@ class HtmlView extends BaseHtmlView
 		$this->getDocument()->setTitle($title);
 	}
 
-	public function getGlobalVariables()
+	public function getGlobalVariables($serverUrl = null, $assetsPath = null)
 	{
 		$config        = $this->params;
-		$assetsPath    = $config->get("plugnmeet_server_url") . "/assets";
+		$serverUrl     = $serverUrl ?: $config->get("plugnmeet_server_url");
+		$assetsPath    = $assetsPath ?: rtrim( $serverUrl, "/" ) . "/assets";
 		$room_metadata = json_decode($this->item->room_metadata, true);
 		if (!is_array($room_metadata))
 		{
@@ -107,7 +108,7 @@ class HtmlView extends BaseHtmlView
 
 		// Global component params act as defaults, per-room advanced settings override them.
 		$plugNmeetConfig = [
-			'serverUrl'                    => $config->get('plugnmeet_server_url'),
+			'serverUrl'                    => $serverUrl,
 			'staticAssetsPath'             => $assetsPath,
 			'enableDynacast'               => (int) $config->get('enable_dynacast', 1) === 1,
 			'enableSimulcast'              => (int) $config->get('enable_simulcast', 1) === 1,
