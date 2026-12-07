@@ -118,7 +118,98 @@ $chipGroups = array(
 		</div>
 	<?php endif; ?>
 
-	<?php if ('' !== $ai['next_session_focus'] || '' !== $ai['recommended_warm_up'] || !empty($ai['unfinished_subtopics'])) : ?>
+	<?php if (!empty($ai['has_what_was_covered'])) : ?>
+		<div class="card plugnmeet-ai-card">
+			<div class="card-body">
+				<h3 class="plugnmeet-ai-heading"><?php echo Text::_('COM_PLUGNMEET_AI_SUMMARY_WHAT_COVERED'); ?></h3>
+
+				<div class="plugnmeet-ai-chip-group">
+					<?php foreach ($ai['what_was_covered'] as $covered) : ?>
+						<span class="badge bg-info text-dark"><?php echo $e($covered); ?></span>
+					<?php endforeach; ?>
+				</div>
+			</div>
+		</div>
+	<?php endif; ?>
+
+	<?php if (!empty($ai['has_completed_activities'])) : ?>
+		<div class="card plugnmeet-ai-card">
+			<div class="card-body">
+				<h3 class="plugnmeet-ai-heading"><?php echo Text::_('COM_PLUGNMEET_AI_SUMMARY_COMPLETED_ACTIVITIES'); ?></h3>
+
+				<div class="table-responsive">
+					<table class="table table-striped align-middle plugnmeet-ai-table">
+						<thead>
+						<tr>
+							<th scope="col"><?php echo Text::_('COM_PLUGNMEET_AI_SUMMARY_ACTIVITY_TITLE'); ?></th>
+							<th scope="col"><?php echo Text::_('COM_PLUGNMEET_AI_SUMMARY_ACTIVITY_SURFACE'); ?></th>
+							<th scope="col"><?php echo Text::_('COM_PLUGNMEET_AI_SUMMARY_AGENT_DID'); ?></th>
+							<th scope="col"><?php echo Text::_('COM_PLUGNMEET_AI_SUMMARY_PARTICIPANT_DID'); ?></th>
+							<th scope="col"><?php echo Text::_('COM_PLUGNMEET_AI_SUMMARY_OUTCOME'); ?></th>
+						</tr>
+						</thead>
+						<tbody>
+						<?php foreach ($ai['completed_activities'] as $activity) : ?>
+							<tr>
+								<td><?php echo $e($activity['title']); ?></td>
+								<td><?php echo $e($activity['surface']); ?></td>
+								<td><?php echo $e($activity['what_agent_did']); ?></td>
+								<td><?php echo $e($activity['what_participant_did']); ?></td>
+								<td><?php echo $e($activity['outcome']); ?></td>
+							</tr>
+						<?php endforeach; ?>
+						</tbody>
+					</table>
+				</div>
+			</div>
+		</div>
+	<?php endif; ?>
+
+	<?php if (!empty($ai['has_stopping_point'])) : ?>
+		<div class="card plugnmeet-ai-card">
+			<div class="card-body">
+				<h3 class="plugnmeet-ai-heading"><?php echo Text::_('COM_PLUGNMEET_AI_SUMMARY_STOPPING_POINT'); ?></h3>
+
+				<?php if ('' !== $ai['last_completed_activity']) : ?>
+					<p class="plugnmeet-ai-text mb-2">
+						<strong><?php echo Text::_('COM_PLUGNMEET_AI_SUMMARY_LAST_COMPLETED'); ?>:</strong>
+						<?php echo nl2br($e($ai['last_completed_activity'])); ?>
+					</p>
+				<?php endif; ?>
+
+				<?php if ('' !== $ai['active_activity_at_stop']) : ?>
+					<p class="plugnmeet-ai-text mb-2">
+						<strong><?php echo Text::_('COM_PLUGNMEET_AI_SUMMARY_ACTIVE_AT_STOP'); ?>:</strong>
+						<?php echo nl2br($e($ai['active_activity_at_stop'])); ?>
+					</p>
+				<?php endif; ?>
+
+				<?php if ('' !== $ai['exact_stopping_point']) : ?>
+					<p class="plugnmeet-ai-text mb-2">
+						<strong><?php echo Text::_('COM_PLUGNMEET_AI_SUMMARY_EXACT_STOPPING_POINT'); ?>:</strong>
+						<?php echo nl2br($e($ai['exact_stopping_point'])); ?>
+					</p>
+				<?php endif; ?>
+			</div>
+		</div>
+	<?php endif; ?>
+
+	<?php if (!empty($ai['has_open_loops'])) : ?>
+		<div class="card plugnmeet-ai-card">
+			<div class="card-body">
+				<h3 class="plugnmeet-ai-heading"><?php echo Text::_('COM_PLUGNMEET_AI_SUMMARY_OPEN_QUESTIONS'); ?></h3>
+
+				<div class="plugnmeet-ai-chip-group">
+					<?php foreach ($ai['open_questions_or_loops'] as $loop) : ?>
+						<span class="badge bg-warning text-dark"><?php echo $e($loop); ?></span>
+					<?php endforeach; ?>
+				</div>
+			</div>
+		</div>
+	<?php endif; ?>
+
+	<?php if ('' !== $ai['next_session_focus'] || '' !== $ai['recommended_warm_up'] || !empty($ai['unfinished_subtopics'])
+		|| '' !== $ai['next_concrete_action'] || !empty($ai['next_step_success_criteria']) || !empty($ai['next_session_plan'])) : ?>
 		<div class="card plugnmeet-ai-card">
 			<div class="card-body">
 				<h3 class="plugnmeet-ai-heading"><?php echo Text::_('COM_PLUGNMEET_AI_SUMMARY_NEXT_SESSION_PLAN'); ?></h3>
@@ -143,6 +234,47 @@ $chipGroups = array(
 						<?php foreach ($ai['unfinished_subtopics'] as $subtopic) : ?>
 							<span class="badge bg-warning text-dark"><?php echo $e($subtopic); ?></span>
 						<?php endforeach; ?>
+					</div>
+				<?php endif; ?>
+
+				<?php if ('' !== $ai['next_concrete_action']) : ?>
+					<p class="plugnmeet-ai-text mt-2 mb-2">
+						<strong><?php echo Text::_('COM_PLUGNMEET_AI_SUMMARY_NEXT_ACTION'); ?>:</strong>
+						<?php echo nl2br($e($ai['next_concrete_action'])); ?>
+					</p>
+				<?php endif; ?>
+
+				<?php if (!empty($ai['next_step_success_criteria'])) : ?>
+					<div class="plugnmeet-ai-chip-group">
+						<span class="plugnmeet-ai-chip-label"><?php echo Text::_('COM_PLUGNMEET_AI_SUMMARY_NEXT_STEP_CRITERIA'); ?></span>
+						<?php foreach ($ai['next_step_success_criteria'] as $criteria) : ?>
+							<span class="badge bg-success"><?php echo $e($criteria); ?></span>
+						<?php endforeach; ?>
+					</div>
+				<?php endif; ?>
+
+				<?php if (!empty($ai['next_session_plan'])) : ?>
+					<div class="table-responsive mt-3">
+						<table class="table table-striped align-middle plugnmeet-ai-table">
+							<thead>
+							<tr>
+								<th scope="col" class="text-center"><?php echo Text::_('COM_PLUGNMEET_AI_SUMMARY_PLAN_ORDER'); ?></th>
+								<th scope="col"><?php echo Text::_('COM_PLUGNMEET_AI_SUMMARY_PLAN_OBJECTIVE'); ?></th>
+								<th scope="col"><?php echo Text::_('COM_PLUGNMEET_AI_SUMMARY_PLAN_ACTIVITY'); ?></th>
+								<th scope="col"><?php echo Text::_('COM_PLUGNMEET_AI_SUMMARY_SUCCESS_CRITERIA'); ?></th>
+							</tr>
+							</thead>
+							<tbody>
+							<?php foreach ($ai['next_session_plan'] as $step) : ?>
+								<tr>
+									<td class="text-center"><?php echo (int) $step['order']; ?></td>
+									<td><?php echo $e($step['objective']); ?></td>
+									<td><?php echo $e($step['activity']); ?></td>
+									<td><?php echo $e($step['success_criteria']); ?></td>
+								</tr>
+							<?php endforeach; ?>
+							</tbody>
+						</table>
 					</div>
 				<?php endif; ?>
 			</div>

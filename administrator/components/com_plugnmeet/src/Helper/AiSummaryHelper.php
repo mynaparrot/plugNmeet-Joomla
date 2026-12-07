@@ -201,6 +201,16 @@ class AiSummaryHelper
 
 		$grandTotal = $estimatedCost + (float) $avatarCost;
 
+		$whatWasCovered      = $this->normalizeStringList($continuation['what_was_covered'] ?? array());
+		$completedActivities = $this->normalizeCompletedActivities($continuation['completed_activities'] ?? array());
+		$openLoops           = $this->normalizeStringList($continuation['open_questions_or_loops'] ?? array());
+		$nextStepCriteria    = $this->normalizeStringList($continuation['next_step_success_criteria'] ?? array());
+		$nextSessionPlan     = $this->normalizeNextSessionPlan($continuation['next_session_plan'] ?? array());
+		$lastCompleted       = $this->scalarText($continuation['last_completed_activity'] ?? '');
+		$activeAtStop        = $this->scalarText($continuation['active_activity_at_stop'] ?? '');
+		$stoppingPoint       = $this->scalarText($continuation['exact_stopping_point'] ?? '');
+		$nextAction          = $this->scalarText($continuation['next_concrete_action'] ?? '');
+
 		return array(
 			'student_name'              => $studentName,
 			'ex_user_id'                => '' !== $exUserId ? $exUserId : $internalUserId,
@@ -226,6 +236,22 @@ class AiSummaryHelper
 			'struggled_with'            => array_values((array) ($evaluation['struggled_with'] ?? array())),
 			'vocabulary'                => array_values((array) ($evaluation['vocabulary_or_key_terms'] ?? array())),
 			'unfinished_subtopics'      => array_values((array) ($continuation['unfinished_subtopics'] ?? array())),
+			'what_was_covered'          => $whatWasCovered,
+			'completed_activities'      => $completedActivities,
+			'last_completed_activity'   => $lastCompleted,
+			'active_activity_at_stop'   => $activeAtStop,
+			'exact_stopping_point'      => $stoppingPoint,
+			'open_questions_or_loops'   => $openLoops,
+			'next_concrete_action'      => $nextAction,
+			'next_step_success_criteria' => $nextStepCriteria,
+			'next_session_plan'         => $nextSessionPlan,
+			'has_what_was_covered'      => !empty($whatWasCovered),
+			'has_completed_activities'  => !empty($completedActivities),
+			'has_stopping_point'        => '' !== $lastCompleted || '' !== $activeAtStop || '' !== $stoppingPoint,
+			'has_open_loops'            => !empty($openLoops),
+			'has_next_concrete_action'  => '' !== $nextAction,
+			'has_next_step_success_criteria' => !empty($nextStepCriteria),
+			'has_next_session_plan'     => !empty($nextSessionPlan),
 
 			'has_quiz'                  => (int) ($quiz['total_quizzes'] ?? 0) > 0,
 			'quiz_total'                => (int) ($quiz['total_quizzes'] ?? 0),
@@ -244,7 +270,16 @@ class AiSummaryHelper
 
 			'has_continuation'          => '' !== (string) ($continuation['next_session_focus'] ?? '')
 				|| '' !== (string) ($continuation['recommended_warm_up'] ?? '')
-				|| !empty($continuation['unfinished_subtopics']),
+				|| !empty($continuation['unfinished_subtopics'])
+				|| !empty($whatWasCovered)
+				|| !empty($completedActivities)
+				|| '' !== $lastCompleted
+				|| '' !== $activeAtStop
+				|| '' !== $stoppingPoint
+				|| !empty($openLoops)
+				|| '' !== $nextAction
+				|| !empty($nextStepCriteria)
+				|| !empty($nextSessionPlan),
 			'previous_session_context_prompt' => (string) ($continuation['previous_session_context_prompt'] ?? ''),
 
 			'has_usage'                 => !empty($usageRows),
@@ -293,6 +328,16 @@ class AiSummaryHelper
 		$this->formatProgressLogXlsx($spreadsheet->createSheet(), $headerStyle, $data);
 		$this->formatUsageXlsx($spreadsheet->createSheet(), $headerStyle, $data);
 
+		if (!empty($data['has_completed_activities']))
+		{
+			$this->formatCompletedActivitiesXlsx($spreadsheet->createSheet(), $headerStyle, $data);
+		}
+
+		if (!empty($data['has_next_session_plan']))
+		{
+			$this->formatNextSessionPlanXlsx($spreadsheet->createSheet(), $headerStyle, $data);
+		}
+
 		$writer  = new Xlsx($spreadsheet);
 		$tmpPath = Factory::getApplication()->getConfig()->get('tmp_path', sys_get_temp_dir());
 		$path    = rtrim($tmpPath, '/') . '/' . $this->artifactId . '_ai_report.xlsx';
@@ -334,6 +379,13 @@ class AiSummaryHelper
 			Text::_('COM_PLUGNMEET_AI_SUMMARY_NEXT_FOCUS')        => $data['next_session_focus'] ?? '',
 			Text::_('COM_PLUGNMEET_AI_SUMMARY_WARM_UP')           => $data['recommended_warm_up'] ?? '',
 			Text::_('COM_PLUGNMEET_AI_SUMMARY_UNFINISHED_SUBTOPICS') => implode(', ', (array) ($data['unfinished_subtopics'] ?? array())),
+			Text::_('COM_PLUGNMEET_AI_SUMMARY_WHAT_COVERED')      => implode(', ', (array) ($data['what_was_covered'] ?? array())),
+			Text::_('COM_PLUGNMEET_AI_SUMMARY_LAST_COMPLETED')    => $data['last_completed_activity'] ?? '',
+			Text::_('COM_PLUGNMEET_AI_SUMMARY_ACTIVE_AT_STOP')    => $data['active_activity_at_stop'] ?? '',
+			Text::_('COM_PLUGNMEET_AI_SUMMARY_EXACT_STOPPING_POINT') => $data['exact_stopping_point'] ?? '',
+			Text::_('COM_PLUGNMEET_AI_SUMMARY_OPEN_QUESTIONS')    => implode(', ', (array) ($data['open_questions_or_loops'] ?? array())),
+			Text::_('COM_PLUGNMEET_AI_SUMMARY_NEXT_ACTION')       => $data['next_concrete_action'] ?? '',
+			Text::_('COM_PLUGNMEET_AI_SUMMARY_NEXT_STEP_CRITERIA') => implode(', ', (array) ($data['next_step_success_criteria'] ?? array())),
 			Text::_('COM_PLUGNMEET_AI_SUMMARY_TOOLS_USED')        => $this->formatToolsUsed((array) ($data['tools_used'] ?? array())),
 			Text::_('COM_PLUGNMEET_AI_SUMMARY_WHITEBOARD')        => !empty($data['whiteboard_used']) ? Text::_('COM_PLUGNMEET_AI_SUMMARY_USED') : Text::_('COM_PLUGNMEET_AI_SUMMARY_NOT_USED'),
 			Text::_('COM_PLUGNMEET_AI_SUMMARY_NOTEPAD')           => !empty($data['notepad_used']) ? Text::_('COM_PLUGNMEET_AI_SUMMARY_USED') : Text::_('COM_PLUGNMEET_AI_SUMMARY_NOT_USED'),
@@ -453,6 +505,83 @@ class AiSummaryHelper
 			$sheet->getCell('A' . $rowIndex)->setValue($entry['concept']);
 			$sheet->getCell('B' . $rowIndex)->setValue($entry['status']);
 			$sheet->getCell('C' . $rowIndex)->setValue($entry['notes']);
+			$rowIndex++;
+		}
+	}
+
+	private function formatCompletedActivitiesXlsx($sheet, $headerStyle, array $data)
+	{
+		$this->setSheetTitle($sheet, Text::_('COM_PLUGNMEET_AI_SHEET_COMPLETED_ACTIVITIES'));
+
+		$sheet->getColumnDimension('A')->setWidth(32);
+		$sheet->getColumnDimension('B')->setWidth(18);
+
+		foreach (array('C', 'D', 'E') as $column)
+		{
+			$sheet->getColumnDimension($column)->setWidth(50);
+		}
+
+		$headers = array(
+			Text::_('COM_PLUGNMEET_AI_SUMMARY_ACTIVITY_TITLE'),
+			Text::_('COM_PLUGNMEET_AI_SUMMARY_ACTIVITY_SURFACE'),
+			Text::_('COM_PLUGNMEET_AI_SUMMARY_AGENT_DID'),
+			Text::_('COM_PLUGNMEET_AI_SUMMARY_PARTICIPANT_DID'),
+			Text::_('COM_PLUGNMEET_AI_SUMMARY_OUTCOME'),
+		);
+
+		foreach ($headers as $index => $title)
+		{
+			$sheet->getCell(chr(65 + $index) . '1')->setValue($title);
+		}
+
+		$sheet->getStyle('A1:E1')->applyFromArray($headerStyle);
+
+		$rowIndex = 2;
+
+		foreach ((array) ($data['completed_activities'] ?? array()) as $activity)
+		{
+			$sheet->getCell('A' . $rowIndex)->setValue((string) ($activity['title'] ?? ''));
+			$sheet->getCell('B' . $rowIndex)->setValue((string) ($activity['surface'] ?? ''));
+			$sheet->getCell('C' . $rowIndex)->setValue((string) ($activity['what_agent_did'] ?? ''));
+			$sheet->getCell('D' . $rowIndex)->setValue((string) ($activity['what_participant_did'] ?? ''));
+			$sheet->getCell('E' . $rowIndex)->setValue((string) ($activity['outcome'] ?? ''));
+			$rowIndex++;
+		}
+	}
+
+	private function formatNextSessionPlanXlsx($sheet, $headerStyle, array $data)
+	{
+		$this->setSheetTitle($sheet, Text::_('COM_PLUGNMEET_AI_SHEET_NEXT_SESSION_PLAN'));
+
+		$sheet->getColumnDimension('A')->setWidth(8);
+
+		foreach (array('B', 'C', 'D') as $column)
+		{
+			$sheet->getColumnDimension($column)->setWidth(50);
+		}
+
+		$headers = array(
+			Text::_('COM_PLUGNMEET_AI_SUMMARY_PLAN_ORDER'),
+			Text::_('COM_PLUGNMEET_AI_SUMMARY_PLAN_OBJECTIVE'),
+			Text::_('COM_PLUGNMEET_AI_SUMMARY_PLAN_ACTIVITY'),
+			Text::_('COM_PLUGNMEET_AI_SUMMARY_SUCCESS_CRITERIA'),
+		);
+
+		foreach ($headers as $index => $title)
+		{
+			$sheet->getCell(chr(65 + $index) . '1')->setValue($title);
+		}
+
+		$sheet->getStyle('A1:D1')->applyFromArray($headerStyle);
+
+		$rowIndex = 2;
+
+		foreach ((array) ($data['next_session_plan'] ?? array()) as $step)
+		{
+			$sheet->getCell('A' . $rowIndex)->setValue((int) ($step['order'] ?? 0));
+			$sheet->getCell('B' . $rowIndex)->setValue((string) ($step['objective'] ?? ''));
+			$sheet->getCell('C' . $rowIndex)->setValue((string) ($step['activity'] ?? ''));
+			$sheet->getCell('D' . $rowIndex)->setValue((string) ($step['success_criteria'] ?? ''));
 			$rowIndex++;
 		}
 	}
@@ -597,6 +726,119 @@ class AiSummaryHelper
 		}
 
 		return implode(', ', $items);
+	}
+
+	private function normalizeStringList($value): array
+	{
+		if (is_string($value))
+		{
+			$value = array($value);
+		}
+
+		if (!is_array($value))
+		{
+			return array();
+		}
+
+		$items = array();
+
+		foreach ($value as $item)
+		{
+			$text = $this->scalarText($item);
+
+			if ('' !== $text)
+			{
+				$items[] = $text;
+			}
+		}
+
+		return $items;
+	}
+
+	private function normalizeCompletedActivities($value): array
+	{
+		if (!is_array($value))
+		{
+			return array();
+		}
+
+		$rows = array();
+
+		foreach ($value as $entry)
+		{
+			if (!is_array($entry))
+			{
+				continue;
+			}
+
+			$row = array(
+				'title'                => $this->scalarText($entry['title'] ?? ''),
+				'surface'              => $this->scalarText($entry['surface'] ?? ''),
+				'what_agent_did'       => $this->scalarText($entry['what_agent_did'] ?? ''),
+				'what_participant_did' => $this->scalarText($entry['what_participant_did'] ?? ''),
+				'outcome'              => $this->scalarText($entry['outcome'] ?? ''),
+			);
+
+			if ('' === implode('', $row))
+			{
+				continue;
+			}
+
+			$rows[] = $row;
+		}
+
+		return $rows;
+	}
+
+	private function normalizeNextSessionPlan($value): array
+	{
+		if (!is_array($value))
+		{
+			return array();
+		}
+
+		$rows = array();
+
+		foreach ($value as $entry)
+		{
+			if (!is_array($entry))
+			{
+				continue;
+			}
+
+			$order = $entry['order'] ?? 0;
+
+			$row = array(
+				'order'            => is_scalar($order) ? (int) $order : 0,
+				'objective'        => $this->scalarText($entry['objective'] ?? ''),
+				'activity'         => $this->scalarText($entry['activity'] ?? ''),
+				'success_criteria' => $this->scalarText($entry['success_criteria'] ?? ''),
+			);
+
+			if (0 === $row['order'] && '' === $row['objective'] . $row['activity'] . $row['success_criteria'])
+			{
+				continue;
+			}
+
+			$rows[] = $row;
+		}
+
+		return $rows;
+	}
+
+	private function scalarText($value): string
+	{
+		if (is_array($value))
+		{
+			return implode(', ', $this->normalizeStringList($value));
+		}
+
+		if (!is_scalar($value) && null !== $value)
+		{
+			return '';
+		}
+
+		return trim((string) $value);
 	}
 
 	private function resolveStudentName(string $studentName, string $exUserId)
