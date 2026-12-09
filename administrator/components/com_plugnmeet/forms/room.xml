@@ -712,41 +712,11 @@
                        filter="string"
                        addfieldprefix="Mynaparrot\Component\Plugnmeet\Administrator\Field"
                        label="COM_PLUGNMEET_AI_AGENT_ALLOWED_KNOWLEDGE_URLS_LABEL"/>
-                <field type="spacer" name="ai_voice_hr" hr="true"/>
-                <field type="spacer" name="ai_voice_label" label="COM_PLUGNMEET_AI_SECTION_LANGUAGE_VOICE"/>
-                <field type="text"
-                       name="spoken_lang"
-                       default=""
-                       hint="en-US"
-                       label="COM_PLUGNMEET_AI_AGENT_SPOKEN_LANG_LABEL"
-                       description="COM_PLUGNMEET_AI_AGENT_SPOKEN_LANG_DES"/>
-                <field type="text"
-                       name="target_lang"
-                       default=""
-                       hint="es-ES"
-                       label="COM_PLUGNMEET_AI_AGENT_TARGET_LANG_LABEL"
-                       description="COM_PLUGNMEET_AI_AGENT_TARGET_LANG_DES"/>
-                <field type="text"
-                       name="instruction_lang"
-                       default=""
-                       hint="en-US"
-                       label="COM_PLUGNMEET_AI_AGENT_INSTRUCTION_LANG_LABEL"
-                       description="COM_PLUGNMEET_AI_AGENT_INSTRUCTION_LANG_DES"/>
-                <field type="text"
-                       name="voice"
-                       default=""
-                       label="COM_PLUGNMEET_AI_AGENT_VOICE_LABEL"
-                       description="COM_PLUGNMEET_AI_AGENT_VOICE_DES"/>
-                <field type="number"
-                       name="speaking_rate"
-                       default="1.0"
-                       min="0.5"
-                       max="2.0"
-                       step="0.1"
-                       label="COM_PLUGNMEET_AI_AGENT_SPEAKING_RATE_LABEL"
-                       description="COM_PLUGNMEET_AI_AGENT_SPEAKING_RATE_DES"/>
                 <field type="spacer" name="ai_tools_hr" hr="true"/>
-                <field type="spacer" name="ai_tools_label" label="COM_PLUGNMEET_AI_SECTION_WORKSPACE_TOOLS"/>
+                <field type="spacer"
+                       name="ai_tools_label"
+                       label="COM_PLUGNMEET_AI_SECTION_WORKSPACE_TOOLS"
+                       description="COM_PLUGNMEET_AI_SECTION_WORKSPACE_TOOLS_DESC"/>
                 <field type="list"
                        name="allow_whiteboard_write"
                        default="1"
@@ -787,6 +757,39 @@
                     <option value="0">COM_PLUGNMEET_NO</option>
                     <option value="1">COM_PLUGNMEET_YES</option>
                 </field>
+                <field type="spacer" name="ai_voice_hr" hr="true"/>
+                <field type="spacer" name="ai_voice_label" label="COM_PLUGNMEET_AI_SECTION_LANGUAGE_VOICE"/>
+                <field type="text"
+                       name="spoken_lang"
+                       default=""
+                       hint="en-US"
+                       label="COM_PLUGNMEET_AI_AGENT_SPOKEN_LANG_LABEL"
+                       description="COM_PLUGNMEET_AI_AGENT_SPOKEN_LANG_DES"/>
+                <field type="text"
+                       name="target_lang"
+                       default=""
+                       hint="es-ES"
+                       label="COM_PLUGNMEET_AI_AGENT_TARGET_LANG_LABEL"
+                       description="COM_PLUGNMEET_AI_AGENT_TARGET_LANG_DES"/>
+                <field type="text"
+                       name="instruction_lang"
+                       default=""
+                       hint="en-US"
+                       label="COM_PLUGNMEET_AI_AGENT_INSTRUCTION_LANG_LABEL"
+                       description="COM_PLUGNMEET_AI_AGENT_INSTRUCTION_LANG_DES"/>
+                <field type="text"
+                       name="voice"
+                       default=""
+                       label="COM_PLUGNMEET_AI_AGENT_VOICE_LABEL"
+                       description="COM_PLUGNMEET_AI_AGENT_VOICE_DES"/>
+                <field type="number"
+                       name="speaking_rate"
+                       default="1.0"
+                       min="0.5"
+                       max="2.0"
+                       step="0.1"
+                       label="COM_PLUGNMEET_AI_AGENT_SPEAKING_RATE_LABEL"
+                       description="COM_PLUGNMEET_AI_AGENT_SPEAKING_RATE_DES"/>
                 <field type="list"
                        name="allow_web_fetch"
                        default="0"

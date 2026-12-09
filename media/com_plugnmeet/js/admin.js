@@ -210,6 +210,13 @@ window.Joomla = window.Joomla || {};
                 visible = !!avatarEnabled && avatarEnabled.value === '1';
             }
 
+            // Whiteboard vision is pointless without the whiteboard toolset.
+            if (visible && rowHasField(row, 'allow_vision_capture')) {
+                const whiteboardTools = aiField('allow_whiteboard_write');
+
+                visible = !!whiteboardTools && whiteboardTools.value === '1';
+            }
+
             setRowVisible(row, visible);
         });
 
@@ -524,6 +531,7 @@ window.Joomla = window.Joomla || {};
             } else if (target.name === AI + '[session_mode]'
                 || target.name === AI + '[is_allow]'
                 || target.name === AI + '[allow_web_fetch]'
+                || target.name === AI + '[allow_whiteboard_write]'
                 || target.name === AI + '[avatar][is_enabled]') {
                 updateInsightsCards();
             } else if (target.name === AI + '[preset_template]') {
