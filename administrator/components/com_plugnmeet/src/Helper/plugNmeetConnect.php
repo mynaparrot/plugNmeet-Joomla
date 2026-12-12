@@ -105,7 +105,8 @@ class plugNmeetConnect
 		$this->plugnmeet = new PlugNmeet(
 			$serverUrl,
 			trim((string) $params->get("plugnmeet_api_key")),
-			trim((string) $params->get("plugnmeet_secret"))
+			trim((string) $params->get("plugnmeet_secret")),
+			httpClient: new JoomlaHttpClient(),
 		);
 	}
 
