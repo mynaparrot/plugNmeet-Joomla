@@ -1,5 +1,20 @@
 # Changelog
 
+## [3.3.0](https://github.com/mynaparrot/plugNmeet-Joomla/compare/v3.2.2...v3.3.0) (2026-12-12)
+
+
+### Features
+
+* 1-on-1 AI agent ([1ae4437](https://github.com/mynaparrot/plugNmeet-Joomla/commit/1ae4437b419379e6b9ed68e168cc4222a9039f3f))
+
+
+### Bug Fixes
+
+* added custom `JoomlaHttpClient` using `HttpFactory` ([d575ac3](https://github.com/mynaparrot/plugNmeet-Joomla/commit/d575ac36ab8876aabdb44780302a26d8e5f008c9))
+* added separate `Agent workspace tools` section ([158074f](https://github.com/mynaparrot/plugNmeet-Joomla/commit/158074f900d6d230e282411416c6dd7db8fb4103))
+* **AI:** save and submit previous_session_context with details ([f0a1257](https://github.com/mynaparrot/plugNmeet-Joomla/commit/f0a1257d268e87c84ea8d4ceb8abc4b7d8290544))
+* css adjustment ([3b9b91b](https://github.com/mynaparrot/plugNmeet-Joomla/commit/3b9b91baab50528cdd12574bcf88cd1509cbb94e))
+
 ## [3.2.2](https://github.com/mynaparrot/plugNmeet-Joomla/compare/v3.2.1...v3.2.2) (2026-10-27)
 
 
