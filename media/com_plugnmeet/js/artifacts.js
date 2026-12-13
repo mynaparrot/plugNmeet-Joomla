@@ -67,8 +67,15 @@ window.Joomla = window.Joomla || {};
             const forwardButton = document.getElementById('artifactsForward');
 
             const showMessage = (msg) => {
-                artifactsBody.innerHTML =
-                    '<tr><td colspan="4" class="text-center">' + msg + '</td></tr>';
+                const row = document.createElement('tr');
+                const cell = document.createElement('td');
+
+                cell.colSpan = 4;
+                cell.className = 'text-center';
+                cell.textContent = msg;
+
+                row.appendChild(cell);
+                artifactsBody.replaceChildren(row);
             };
 
             const updateArtifactsInfo = (totalPages) => {

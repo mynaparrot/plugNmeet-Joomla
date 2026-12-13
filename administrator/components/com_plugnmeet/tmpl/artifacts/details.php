@@ -172,7 +172,16 @@ endif;
     <div class="p-4 gy-5">
         <h2><?php echo Text::_('COM_PLUGNMEET_ARTIFACT_MEETING_SUMMARY'); ?></h2>
         <div class="plugnmeet-meeting-summary">
-            <?php echo $this->artifact->meetingSummaryContent; ?>
+            <?php if ('' === trim((string) $this->artifact->meetingSummaryContent)) : ?>
+                <div class="alert alert-warning">
+                    <?php echo Text::_('COM_PLUGNMEET_ARTIFACT_MEETING_SUMMARY_UNAVAILABLE'); ?>
+                    <?php if ('' !== trim((string) ($this->artifact->meetingSummaryError ?? ''))) : ?>
+                        <?php echo $this->escape($this->artifact->meetingSummaryError); ?>
+                    <?php endif; ?>
+                </div>
+            <?php else : ?>
+                <?php echo $this->artifact->meetingSummaryContent; ?>
+            <?php endif; ?>
         </div>
     </div>
 <?php endif; ?>

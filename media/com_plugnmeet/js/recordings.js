@@ -73,8 +73,15 @@ window.Joomla = window.Joomla || {};
         };
 
         const showMessage = (msg) => {
-            recordingsBody.innerHTML =
-                '<tr><td colspan="6" class="text-center">' + msg + '</td></tr>';
+            const row = document.createElement('tr');
+            const cell = document.createElement('td');
+
+            cell.colSpan = 6;
+            cell.className = 'text-center';
+            cell.textContent = msg;
+
+            row.appendChild(cell);
+            recordingsBody.replaceChildren(row);
         };
 
         const updateRecordingsInfo = (totalPages) => {

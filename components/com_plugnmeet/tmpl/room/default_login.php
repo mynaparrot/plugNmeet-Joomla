@@ -82,7 +82,7 @@ $isAiRestricted = $isAiAgentMode && (int) ($aiAgent['session_mode'] ?? 2) === 1 
                         }, 5000);
                     }
                 } else {
-                    errorMsg.innerHTML = res.msg;
+                    errorMsg.textContent = res.msg;
                 }
             } catch (e) {
                 errorMsg.innerHTML = e.toString();

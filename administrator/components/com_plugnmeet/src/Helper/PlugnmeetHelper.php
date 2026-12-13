@@ -663,7 +663,8 @@ class PlugnmeetHelper
 
 	/**
 	 * Returns the localized message of a PlugNmeet API response.
-	 * Prefers the server msg_key when a matching language key exists.
+	 * A translated msg_key is the summary and the full server msg is appended as a
+	 * labeled detail (e.g. protovalidate errors). Unknown msg_keys return the raw msg.
 	 *
 	 * @param   object  $res  PlugNmeet response.
 	 *
@@ -675,6 +676,8 @@ class PlugnmeetHelper
 		{
 			return '';
 		}
+
+		$raw = $res->getMsg();
 
 		if (!$res->getStatus() && method_exists($res, 'getMsgKey'))
 		{
@@ -699,11 +702,13 @@ class PlugnmeetHelper
 
 				if ($text !== $constant)
 				{
-					return $text;
+					$serverMessage = sprintf(Text::_('COM_PLUGNMEET_SERVER_MESSAGE'), $raw);
+
+					return $text . ' ' . $serverMessage;
 				}
 			}
 		}
 
-		return $res->getMsg();
+		return $raw;
 	}
 }

@@ -22,6 +22,9 @@ if (empty($ai)) :
 	<div class="p-4 gy-5">
 		<div class="alert alert-warning">
 			<?php echo Text::_('COM_PLUGNMEET_AI_SUMMARY_UNAVAILABLE'); ?>
+			<?php if ('' !== trim((string) ($this->artifact->aiSummaryError ?? ''))) : ?>
+				<?php echo $e($this->artifact->aiSummaryError); ?>
+			<?php endif; ?>
 		</div>
 	</div>
 	<?php

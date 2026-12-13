@@ -25,6 +25,13 @@ use Mynaparrot\PlugnmeetProto\RoomArtifactType;
 
 class ArtifactsModel extends BaseDatabaseModel
 {
+	private ?string $lastError = null;
+
+	public function getLastError(): ?string
+	{
+		return $this->lastError;
+	}
+
 	public function getRooms()
 	{
 		$db    = $this->getDatabase();
@@ -174,6 +181,8 @@ class ArtifactsModel extends BaseDatabaseModel
 		$output->isAiSessionSummary     = false;
 		$output->aiSummary              = null;
 		$output->meetingSummaryContent  = '';
+		$output->meetingSummaryError    = null;
+		$output->aiSummaryError         = null;
 		$output->analytics              = null;
 		$output->analyticsError         = null;
 		$output->roomId                 = $roomId;
@@ -314,11 +323,13 @@ class ArtifactsModel extends BaseDatabaseModel
 		if ($output->isMeetingSummary)
 		{
 			$output->meetingSummaryContent = $this->getMeetingSummaryContent($artifactId);
+			$output->meetingSummaryError   = $this->getLastError();
 		}
 
 		if ($isAiSessionSummary)
 		{
-			$output->aiSummary = $this->getAiSessionSummary($artifactId);
+			$output->aiSummary      = $this->getAiSessionSummary($artifactId);
+			$output->aiSummaryError = $this->getLastError();
 		}
 
 		return $output;
@@ -326,6 +337,8 @@ class ArtifactsModel extends BaseDatabaseModel
 
 	private function getAiSessionSummary(string $artifactId): ?array
 	{
+		$this->lastError = null;
+
 		try
 		{
 			$helper = new AiSummaryHelper($artifactId);
@@ -334,6 +347,8 @@ class ArtifactsModel extends BaseDatabaseModel
 		}
 		catch (\Exception $e)
 		{
+			$this->lastError = $e->getMessage();
+
 			return null;
 		}
 	}
@@ -431,11 +446,15 @@ class ArtifactsModel extends BaseDatabaseModel
 
 	private function getMeetingSummaryContent(string $artifactId)
 	{
+		$this->lastError = null;
+
 		$connect = new plugNmeetConnect();
 		$res     = $connect->getArtifactDownloadToken($artifactId);
 
 		if (!$res->getStatus())
 		{
+			$this->lastError = PlugnmeetHelper::get_response_message($res);
+
 			return '';
 		}
 
