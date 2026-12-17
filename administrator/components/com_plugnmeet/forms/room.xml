@@ -760,23 +760,11 @@
                 <field type="spacer" name="ai_voice_hr" hr="true"/>
                 <field type="spacer" name="ai_voice_label" label="COM_PLUGNMEET_AI_SECTION_LANGUAGE_VOICE"/>
                 <field type="text"
-                       name="spoken_lang"
+                       name="agent_lang"
                        default=""
                        hint="en-US"
-                       label="COM_PLUGNMEET_AI_AGENT_SPOKEN_LANG_LABEL"
-                       description="COM_PLUGNMEET_AI_AGENT_SPOKEN_LANG_DES"/>
-                <field type="text"
-                       name="target_lang"
-                       default=""
-                       hint="es-ES"
-                       label="COM_PLUGNMEET_AI_AGENT_TARGET_LANG_LABEL"
-                       description="COM_PLUGNMEET_AI_AGENT_TARGET_LANG_DES"/>
-                <field type="text"
-                       name="instruction_lang"
-                       default=""
-                       hint="en-US"
-                       label="COM_PLUGNMEET_AI_AGENT_INSTRUCTION_LANG_LABEL"
-                       description="COM_PLUGNMEET_AI_AGENT_INSTRUCTION_LANG_DES"/>
+                       label="COM_PLUGNMEET_AI_AGENT_LANG_LABEL"
+                       description="COM_PLUGNMEET_AI_AGENT_LANG_DES"/>
                 <field type="text"
                        name="voice"
                        default=""

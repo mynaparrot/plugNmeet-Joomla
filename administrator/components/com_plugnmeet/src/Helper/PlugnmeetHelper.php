@@ -279,20 +279,7 @@ class PlugnmeetHelper
 		$minutes_limit   = min(120, max(1, (int) ($settings['ai_max_session_minutes_limit'] ?? 60)));
 		$default_minutes = max(1, min($minutes_limit, (int) ($settings['ai_default_max_session_minutes'] ?? 30)));
 
-		if (isset($ai['max_session_minutes']))
-		{
-			$session_minutes = (int) $ai['max_session_minutes'];
-		}
-		elseif (isset($ai['max_session_seconds']))
-		{
-			$session_minutes = (int) round(((int) $ai['max_session_seconds']) / 60);
-		}
-		else
-		{
-			$session_minutes = $default_minutes;
-		}
-
-		$session_minutes = max(1, min($minutes_limit, $session_minutes));
+		$session_minutes = max(1, min($minutes_limit, (int) ($ai['max_session_minutes'] ?? $default_minutes)));
 		unset($ai['max_session_minutes']);
 		$ai['max_session_seconds'] = $session_minutes * 60;
 		$ai['max_audio_minutes']   = $session_minutes;

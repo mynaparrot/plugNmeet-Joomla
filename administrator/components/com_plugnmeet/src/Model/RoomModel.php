@@ -221,9 +221,7 @@ class RoomModel extends AdminModel
 
 		if (!isset($ai['max_session_minutes']))
 		{
-			$ai['max_session_minutes'] = empty($ai['max_session_seconds'])
-				? $default_minutes
-				: max(1, min($minutes_limit, (int) round(((int) $ai['max_session_seconds']) / 60)));
+			$ai['max_session_minutes'] = $default_minutes;
 		}
 
 		if (!isset($ai['auto_session_config']['max_concurrent_sessions']))
@@ -304,8 +302,6 @@ class RoomModel extends AdminModel
 		$minutes_limit             = min(120, max(1, (int) $params->get('ai_max_session_minutes_limit', 60)));
 		$default_minutes           = max(1, min($minutes_limit, (int) $params->get('ai_default_max_session_minutes', 30)));
 		$ai['max_session_minutes'] = max(1, min($minutes_limit, (int) ($ai['max_session_minutes'] ?? $default_minutes)));
-
-		unset($ai['max_session_seconds'], $ai['max_audio_minutes']);
 
 		if (empty($params->get('ai_avatar_enabled_global', 0)))
 		{
