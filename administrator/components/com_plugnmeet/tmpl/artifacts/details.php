@@ -88,6 +88,9 @@ endif;
                     <th scope="col" class="text-center"><?php echo Text::_('COM_PLUGNMEET_AI_SUMMARY_PROMPT_TOKENS'); ?></th>
                     <th scope="col" class="text-center"><?php echo Text::_('COM_PLUGNMEET_AI_SUMMARY_COMPLETION_TOKENS'); ?></th>
                     <th scope="col" class="text-center"><?php echo Text::_('COM_PLUGNMEET_AI_SUMMARY_TOTAL_TOKENS'); ?></th>
+                    <?php if (!empty($this->artifact->usageBreakdownHasTextItems)) : ?>
+                        <th scope="col" class="text-center"><?php echo Text::_('COM_PLUGNMEET_AI_SUMMARY_TEXT_ITEMS'); ?></th>
+                    <?php endif; ?>
                     <?php if (!empty($this->artifact->usageBreakdownHasAudio)) : ?>
                         <th scope="col" class="text-center"><?php echo Text::_('COM_PLUGNMEET_AI_SUMMARY_BILLED_AUDIO'); ?></th>
                     <?php endif; ?>
@@ -100,6 +103,9 @@ endif;
                         <td class="text-center"><?php echo number_format((int) $row['prompt_tokens']); ?></td>
                         <td class="text-center"><?php echo number_format((int) $row['completion_tokens']); ?></td>
                         <td class="text-center"><?php echo number_format((int) $row['total_tokens']); ?></td>
+                        <?php if (!empty($this->artifact->usageBreakdownHasTextItems)) : ?>
+                            <td class="text-center"><?php echo $row['has_text_items'] ? number_format((int) $row['text_items']) : '—'; ?></td>
+                        <?php endif; ?>
                         <?php if (!empty($this->artifact->usageBreakdownHasAudio)) : ?>
                             <td class="text-center"><?php echo $this->escape($row['audio_formatted'] ?: '—'); ?></td>
                         <?php endif; ?>
@@ -112,6 +118,9 @@ endif;
                     <td class="text-center"><?php echo number_format((int) $this->artifact->usageBreakdownTotals['prompt_tokens']); ?></td>
                     <td class="text-center"><?php echo number_format((int) $this->artifact->usageBreakdownTotals['completion_tokens']); ?></td>
                     <td class="text-center"><?php echo number_format((int) $this->artifact->usageBreakdownTotals['total_tokens']); ?></td>
+                    <?php if (!empty($this->artifact->usageBreakdownHasTextItems)) : ?>
+                        <td class="text-center"><?php echo number_format((int) $this->artifact->usageBreakdownTotals['text_items']); ?></td>
+                    <?php endif; ?>
                     <?php if (!empty($this->artifact->usageBreakdownHasAudio)) : ?>
                         <td class="text-center"><?php echo $this->escape($this->artifact->usageBreakdownTotals['audio_formatted']); ?></td>
                     <?php endif; ?>

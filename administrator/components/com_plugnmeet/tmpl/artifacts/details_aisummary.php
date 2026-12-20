@@ -434,6 +434,9 @@ $chipGroups = array(
 							<th scope="col" class="text-center"><?php echo Text::_('COM_PLUGNMEET_AI_SUMMARY_PROMPT_TOKENS'); ?></th>
 							<th scope="col" class="text-center"><?php echo Text::_('COM_PLUGNMEET_AI_SUMMARY_COMPLETION_TOKENS'); ?></th>
 							<th scope="col" class="text-center"><?php echo Text::_('COM_PLUGNMEET_AI_SUMMARY_TOTAL_TOKENS'); ?></th>
+							<?php if (!empty($ai['has_usage_text_items'])) : ?>
+								<th scope="col" class="text-center"><?php echo Text::_('COM_PLUGNMEET_AI_SUMMARY_TEXT_ITEMS'); ?></th>
+							<?php endif; ?>
 							<?php if (!empty($ai['has_usage_audio'])) : ?>
 								<th scope="col" class="text-center"><?php echo Text::_('COM_PLUGNMEET_AI_SUMMARY_BILLED_AUDIO'); ?></th>
 							<?php endif; ?>
@@ -447,6 +450,9 @@ $chipGroups = array(
 								<td class="text-center"><?php echo number_format((int) $row['prompt_tokens']); ?></td>
 								<td class="text-center"><?php echo number_format((int) $row['completion_tokens']); ?></td>
 								<td class="text-center"><?php echo number_format((int) $row['total_tokens']); ?></td>
+								<?php if (!empty($ai['has_usage_text_items'])) : ?>
+									<td class="text-center"><?php echo $e($row['text_items_formatted'] ?: '—'); ?></td>
+								<?php endif; ?>
 								<?php if (!empty($ai['has_usage_audio'])) : ?>
 									<td class="text-center"><?php echo $e($row['audio_formatted'] ?: '—'); ?></td>
 								<?php endif; ?>
@@ -460,6 +466,9 @@ $chipGroups = array(
 							<td class="text-center"><?php echo number_format((int) $ai['total_input_tokens']); ?></td>
 							<td class="text-center"><?php echo number_format((int) $ai['total_output_tokens']); ?></td>
 							<td class="text-center"><?php echo number_format((int) $ai['total_tokens']); ?></td>
+							<?php if (!empty($ai['has_usage_text_items'])) : ?>
+								<td class="text-center"><?php echo number_format((int) $ai['usage_total_text_items']); ?></td>
+							<?php endif; ?>
 							<?php if (!empty($ai['has_usage_audio'])) : ?>
 								<td class="text-center"><?php echo $e($ai['usage_total_audio_formatted']); ?></td>
 							<?php endif; ?>

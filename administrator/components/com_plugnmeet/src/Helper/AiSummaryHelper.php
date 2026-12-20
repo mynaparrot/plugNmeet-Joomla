@@ -140,6 +140,7 @@ class AiSummaryHelper
 		$totalOutputTokens = 0;
 		$totalTokens      = 0;
 		$totalAudioMs     = 0;
+		$totalTextItems   = 0;
 		$estimatedCost    = 0.0;
 		$hasCost          = false;
 		$hasUnpriced      = false;
@@ -153,6 +154,8 @@ class AiSummaryHelper
 
 			$breakdown    = (array) ($usage['breakdown'] ?? array());
 			$audioMs      = (int) ($breakdown['audio_millis'] ?? 0) + (int) ($breakdown['speech_eval_audio_millis'] ?? 0);
+			$textItems    = (int) ($breakdown['text_items'] ?? 0);
+			$textItemsCost = (int) ($breakdown['text_items_cost_micros'] ?? 0);
 			$hasRowCost   = array_key_exists('total_tokens_estimated_cost', $usage);
 			$rowCost      = $hasRowCost ? (float) $usage['total_tokens_estimated_cost'] : 0.0;
 
@@ -162,13 +165,15 @@ class AiSummaryHelper
 				'prompt_tokens'     => (int) ($usage['prompt_tokens'] ?? 0),
 				'completion_tokens' => (int) ($usage['completion_tokens'] ?? 0),
 				'total_tokens'      => (int) ($usage['total_tokens'] ?? 0),
+				'has_text_items'    => $textItems > 0,
+				'text_items_formatted' => $this->formatTextItems($textItems, $textItemsCost),
 				'has_audio'         => $audioMs > 0,
 				'audio_formatted'   => $audioMs > 0 ? $this->formatDuration(max(1, intdiv($audioMs, 1000))) : '',
 				'has_cost'          => $hasRowCost,
 				'cost'              => $hasRowCost ? number_format($rowCost, 4) : Text::_('COM_PLUGNMEET_AI_COST_INCLUDED'),
 			);
 
-			if ($row['total_tokens'] < 1 && !$hasRowCost && $audioMs < 1)
+			if ($row['total_tokens'] < 1 && !$hasRowCost && $audioMs < 1 && $textItems < 1)
 			{
 				continue;
 			}
@@ -178,6 +183,7 @@ class AiSummaryHelper
 			$totalOutputTokens += $row['completion_tokens'];
 			$totalTokens       += $row['total_tokens'];
 			$totalAudioMs      += $audioMs;
+			$totalTextItems    += $textItems;
 
 			if ($hasRowCost)
 			{
@@ -289,6 +295,8 @@ class AiSummaryHelper
 			'total_prompt_tokens'       => $totalInputTokens,
 			'total_completion_tokens'   => $totalOutputTokens,
 			'total_tokens'              => $totalTokens,
+			'has_usage_text_items'      => $totalTextItems > 0,
+			'usage_total_text_items'    => $totalTextItems,
 			'has_usage_audio'           => $totalAudioMs > 0,
 			'usage_total_audio_formatted' => $totalAudioMs > 0 ? $this->formatDuration(max(1, intdiv($totalAudioMs, 1000))) : '',
 			'has_usage_cost'            => $hasCost,
@@ -408,6 +416,11 @@ class AiSummaryHelper
 			{
 				$rows[Text::_('COM_PLUGNMEET_AI_SUMMARY_AVATAR_ESTIMATED_COST')] = $data['avatar_estimated_cost'];
 			}
+		}
+
+		if (!empty($data['has_usage_text_items']))
+		{
+			$rows[Text::_('COM_PLUGNMEET_AI_SUMMARY_TEXT_ITEMS')] = $data['usage_total_text_items'] ?? 0;
 		}
 
 		if (!empty($data['has_usage_audio']))
@@ -594,7 +607,7 @@ class AiSummaryHelper
 
 		$sheet->getColumnDimension('A')->setWidth(28);
 
-		foreach (array('B', 'C', 'D', 'E', 'F') as $column)
+		foreach (array('B', 'C', 'D', 'E', 'F', 'G') as $column)
 		{
 			$sheet->getColumnDimension($column)->setWidth(18);
 		}
@@ -604,6 +617,7 @@ class AiSummaryHelper
 			Text::_('COM_PLUGNMEET_AI_SUMMARY_PROMPT_TOKENS'),
 			Text::_('COM_PLUGNMEET_AI_SUMMARY_COMPLETION_TOKENS'),
 			Text::_('COM_PLUGNMEET_AI_SUMMARY_TOTAL_TOKENS'),
+			Text::_('COM_PLUGNMEET_AI_SUMMARY_TEXT_ITEMS'),
 		);
 
 		if ($hasAudio)
@@ -618,7 +632,8 @@ class AiSummaryHelper
 			$sheet->getCell(chr(65 + $index) . '1')->setValue($title);
 		}
 
-		$costColumn = chr(64 + count($headers));
+		$costColumn  = chr(64 + count($headers));
+		$audioColumn = $hasAudio ? 'F' : '';
 		$sheet->getStyle('A1:' . $costColumn . '1')->applyFromArray($headerStyle);
 
 		$rowIndex = 2;
@@ -629,10 +644,11 @@ class AiSummaryHelper
 			$sheet->getCell('B' . $rowIndex)->setValue($row['prompt_tokens']);
 			$sheet->getCell('C' . $rowIndex)->setValue($row['completion_tokens']);
 			$sheet->getCell('D' . $rowIndex)->setValue($row['total_tokens']);
+			$sheet->getCell('E' . $rowIndex)->setValue($row['text_items_formatted'] ?? '');
 
 			if ($hasAudio)
 			{
-				$sheet->getCell('E' . $rowIndex)->setValue($row['audio_formatted']);
+				$sheet->getCell($audioColumn . $rowIndex)->setValue($row['audio_formatted']);
 			}
 
 			$sheet->getCell($costColumn . $rowIndex)->setValue($row['has_cost'] ? (float) $row['cost'] : $row['cost']);
@@ -643,10 +659,11 @@ class AiSummaryHelper
 		$sheet->getCell('B' . $rowIndex)->setValue((int) ($data['total_input_tokens'] ?? 0));
 		$sheet->getCell('C' . $rowIndex)->setValue((int) ($data['total_output_tokens'] ?? 0));
 		$sheet->getCell('D' . $rowIndex)->setValue((int) ($data['total_tokens'] ?? 0));
+		$sheet->getCell('E' . $rowIndex)->setValue((int) ($data['usage_total_text_items'] ?? 0));
 
 		if ($hasAudio)
 		{
-			$sheet->getCell('E' . $rowIndex)->setValue($data['usage_total_audio_formatted'] ?? '');
+			$sheet->getCell($audioColumn . $rowIndex)->setValue($data['usage_total_audio_formatted'] ?? '');
 		}
 
 		$sheet->getCell($costColumn . $rowIndex)->setValue(
@@ -909,6 +926,18 @@ class AiSummaryHelper
 		}
 
 		return sprintf('%ds', $rest);
+	}
+
+	private function formatTextItems(int $items, int $costMicros = 0): string
+	{
+		if ($items < 1)
+		{
+			return '';
+		}
+
+		return $costMicros > 0
+			? number_format($items) . ' (' . number_format($costMicros / 1000000, 4) . ')'
+			: number_format($items);
 	}
 
 	private function usageRoleLabel(string $role): string

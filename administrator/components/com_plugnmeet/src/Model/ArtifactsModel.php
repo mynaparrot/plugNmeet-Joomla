@@ -274,6 +274,7 @@ class ArtifactsModel extends BaseDatabaseModel
 				$breakdown                      = $this->buildUsageBreakdown((array) $usage->getBreakdown());
 				$output->hasUsageBreakdown      = $breakdown['has_rows'];
 				$output->usageBreakdown         = $breakdown['rows'];
+				$output->usageBreakdownHasTextItems = $breakdown['has_text_items'];
 				$output->usageBreakdownHasAudio = $breakdown['has_audio'];
 				$output->usageBreakdownTotals   = $breakdown['totals'];
 				$output->hasUsageBillingNote    = !$usage->hasTotalTokensEstimatedCost();
@@ -380,23 +381,26 @@ class ArtifactsModel extends BaseDatabaseModel
 		$prompt     = 0;
 		$completion = 0;
 		$audioMs    = 0;
+		$textItems  = 0;
 
 		foreach ($labels as $role => $label)
 		{
 			$rowPrompt     = (int) ($breakdown[$role . '_prompt_tokens'] ?? 0);
 			$rowCompletion = (int) ($breakdown[$role . '_completion_tokens'] ?? 0);
 			$rowAudio      = 0;
+			$rowTextItems  = 0;
 
 			if ('session' === $role)
 			{
-				$rowAudio = (int) ($breakdown['audio_millis'] ?? 0);
+				$rowAudio     = (int) ($breakdown['audio_millis'] ?? 0);
+				$rowTextItems = (int) ($breakdown['text_items'] ?? 0);
 			}
 			elseif ('speech_eval' === $role)
 			{
 				$rowAudio = (int) ($breakdown['speech_eval_audio_millis'] ?? 0);
 			}
 
-			if ($rowPrompt < 1 && $rowCompletion < 1 && $rowAudio < 1)
+			if ($rowPrompt < 1 && $rowCompletion < 1 && $rowAudio < 1 && $rowTextItems < 1)
 			{
 				continue;
 			}
@@ -406,6 +410,8 @@ class ArtifactsModel extends BaseDatabaseModel
 				'prompt_tokens'     => $rowPrompt,
 				'completion_tokens' => $rowCompletion,
 				'total_tokens'      => $rowPrompt + $rowCompletion,
+				'has_text_items'    => $rowTextItems > 0,
+				'text_items'        => $rowTextItems,
 				'has_audio'         => $rowAudio > 0,
 				'audio_formatted'   => $rowAudio > 0 ? $this->formatUsageAudio($rowAudio) : '',
 			);
@@ -413,16 +419,19 @@ class ArtifactsModel extends BaseDatabaseModel
 			$prompt     += $rowPrompt;
 			$completion += $rowCompletion;
 			$audioMs    += $rowAudio;
+			$textItems  += $rowTextItems;
 		}
 
 		return array(
-			'rows'      => $rows,
-			'has_rows'  => !empty($rows),
-			'has_audio' => $audioMs > 0,
-			'totals'    => array(
+			'rows'           => $rows,
+			'has_rows'       => !empty($rows),
+			'has_text_items' => $textItems > 0,
+			'has_audio'      => $audioMs > 0,
+			'totals'         => array(
 				'prompt_tokens'     => $prompt,
 				'completion_tokens' => $completion,
 				'total_tokens'      => $prompt + $completion,
+				'text_items'        => $textItems,
 				'audio_formatted'   => $audioMs > 0 ? $this->formatUsageAudio($audioMs) : '',
 			),
 		);
