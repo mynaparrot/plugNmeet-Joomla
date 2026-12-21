@@ -36,7 +36,7 @@ $isAiRestricted = $isAiAgentMode && (int) ($aiAgent['session_mode'] ?? 2) === 1 
         <div class="text-danger" id="errorMsg"></div>
     </div>
     <div class="mb-3">
-        <input type="text" name="name" required class="form-control" value="<?php echo $user->name; ?>"
+        <input type="text" name="name" required class="form-control" value="<?php echo $this->escape($user->name); ?>"
                placeholder="<?php echo Text::_("COM_PLUGNMEET_FULL_NAME") ?>">
     </div>
 	<?php if (!$user->authorise("join.passwordless", $assetName)): ?>

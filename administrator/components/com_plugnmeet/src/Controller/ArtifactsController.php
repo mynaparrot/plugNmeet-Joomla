@@ -116,6 +116,16 @@ class ArtifactsController extends BaseController
 			return;
 		}
 
+		$user = $this->app->getIdentity();
+
+		if (!$user->authorise('core.manage', 'com_plugnmeet'))
+		{
+			$this->app->enqueueMessage(Text::_('COM_PLUGNMEET_ERROR_MESSAGE_NOT_AUTHORISED'), 'error');
+			$this->setRedirect('index.php?option=com_plugnmeet&view=artifacts');
+
+			return;
+		}
+
 		$artifactId = $this->input->getString('artifact_id');
 
 		try
