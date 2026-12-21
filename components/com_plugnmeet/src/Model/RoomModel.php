@@ -346,6 +346,12 @@ class RoomModel extends ItemModel
 		$output         = new \stdClass();
 		$output->status = false;
 
+		// Only playback may reuse this endpoint; anything else is a download check.
+		if (!in_array($access, array('recording.play', 'recording.download'), true))
+		{
+			$access = 'recording.download';
+		}
+
 		$assetName = sprintf("com_plugnmeet.room.%d", $id);
 		$user      = Factory::getApplication()->getIdentity();
 		if (!$user->authorise($access, $assetName))
