@@ -96,8 +96,7 @@ class RoomMetadata extends \Google\Protobuf\Internal\Message
      *     @type array|\Google\Protobuf\Internal\MapField $extra_data
      * }
      */
-    public function __construct($data = null)
-    {
+    public function __construct($data = NULL) {
         \GPBMetadata\PlugnmeetCreateRoom::initOnce();
         parent::__construct($data);
     }

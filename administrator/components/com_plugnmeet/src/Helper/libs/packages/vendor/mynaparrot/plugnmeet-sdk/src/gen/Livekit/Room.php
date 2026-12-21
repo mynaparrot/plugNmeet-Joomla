@@ -43,7 +43,7 @@ class Room extends \Google\Protobuf\Internal\Message
      */
     protected $creation_time_ms = 0;
     /**
-     * Generated from protobuf field <code>string turn_password = 6 [(.logger.sensitivity) = SENSITIVITY_SECRET];</code>
+     * Generated from protobuf field <code>string turn_password = 6;</code>
      */
     protected $turn_password = '';
     /**
@@ -93,8 +93,7 @@ class Room extends \Google\Protobuf\Internal\Message
      *     @type \Livekit\TimedVersion $version
      * }
      */
-    public function __construct($data = null)
-    {
+    public function __construct($data = NULL) {
         \GPBMetadata\LivekitModels::initOnce();
         parent::__construct($data);
     }
@@ -254,7 +253,7 @@ class Room extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * Generated from protobuf field <code>string turn_password = 6 [(.logger.sensitivity) = SENSITIVITY_SECRET];</code>
+     * Generated from protobuf field <code>string turn_password = 6;</code>
      * @return string
      */
     public function getTurnPassword()
@@ -263,7 +262,7 @@ class Room extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * Generated from protobuf field <code>string turn_password = 6 [(.logger.sensitivity) = SENSITIVITY_SECRET];</code>
+     * Generated from protobuf field <code>string turn_password = 6;</code>
      * @param string $var
      * @return $this
      */

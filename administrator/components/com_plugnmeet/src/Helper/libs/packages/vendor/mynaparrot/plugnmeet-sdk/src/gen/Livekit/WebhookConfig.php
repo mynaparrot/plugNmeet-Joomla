@@ -38,8 +38,7 @@ class WebhookConfig extends \Google\Protobuf\Internal\Message
      *     @type \Livekit\FilterParams $filter_params
      * }
      */
-    public function __construct($data = null)
-    {
+    public function __construct($data = NULL) {
         \GPBMetadata\LivekitModels::initOnce();
         parent::__construct($data);
     }

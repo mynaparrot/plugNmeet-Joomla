@@ -33,8 +33,7 @@ class TimedVersion extends \Google\Protobuf\Internal\Message
      *     @type int $ticks
      * }
      */
-    public function __construct($data = null)
-    {
+    public function __construct($data = NULL) {
         \GPBMetadata\LivekitModels::initOnce();
         parent::__construct($data);
     }

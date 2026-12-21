@@ -68,8 +68,7 @@ class SipDialInFeatures extends \Google\Protobuf\Internal\Message
      *     @type string $dispatch_rule_id
      * }
      */
-    public function __construct($data = null)
-    {
+    public function __construct($data = NULL) {
         \GPBMetadata\PlugnmeetCreateRoom::initOnce();
         parent::__construct($data);
     }

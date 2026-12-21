@@ -48,8 +48,7 @@ class FetchRecordingsResult extends \Google\Protobuf\Internal\Message
      *     @type \Mynaparrot\PlugnmeetProto\RecordingInfo[] $recordings_list
      * }
      */
-    public function __construct($data = null)
-    {
+    public function __construct($data = NULL) {
         \GPBMetadata\PlugnmeetAuthRecording::initOnce();
         parent::__construct($data);
     }

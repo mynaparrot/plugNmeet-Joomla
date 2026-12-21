@@ -56,8 +56,7 @@ class UserInfo extends \Google\Protobuf\Internal\Message
      *           default WEB; customer backend sets HYBRID_WEB for native-shell joins
      * }
      */
-    public function __construct($data = null)
-    {
+    public function __construct($data = NULL) {
         \GPBMetadata\PlugnmeetGenToken::initOnce();
         parent::__construct($data);
     }

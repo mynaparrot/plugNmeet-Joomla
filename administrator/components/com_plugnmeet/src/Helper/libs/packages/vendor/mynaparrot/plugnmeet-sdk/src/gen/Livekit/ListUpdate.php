@@ -57,8 +57,7 @@ class ListUpdate extends \Google\Protobuf\Internal\Message
      *           sets the list to an empty list
      * }
      */
-    public function __construct($data = null)
-    {
+    public function __construct($data = NULL) {
         \GPBMetadata\LivekitModels::initOnce();
         parent::__construct($data);
     }

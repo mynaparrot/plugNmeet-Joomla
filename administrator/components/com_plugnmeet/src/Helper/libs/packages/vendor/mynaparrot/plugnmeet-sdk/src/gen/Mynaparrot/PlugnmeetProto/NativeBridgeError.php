@@ -35,8 +35,7 @@ class NativeBridgeError extends \Google\Protobuf\Internal\Message
      *     @type string $context
      * }
      */
-    public function __construct($data = null)
-    {
+    public function __construct($data = NULL) {
         \GPBMetadata\PlugnmeetNativeBridge::initOnce();
         parent::__construct($data);
     }

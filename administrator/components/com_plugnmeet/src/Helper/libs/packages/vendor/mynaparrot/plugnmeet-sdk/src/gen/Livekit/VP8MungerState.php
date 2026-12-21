@@ -58,8 +58,7 @@ class VP8MungerState extends \Google\Protobuf\Internal\Message
      *     @type bool $key_idx_used
      * }
      */
-    public function __construct($data = null)
-    {
+    public function __construct($data = NULL) {
         \GPBMetadata\LivekitModels::initOnce();
         parent::__construct($data);
     }

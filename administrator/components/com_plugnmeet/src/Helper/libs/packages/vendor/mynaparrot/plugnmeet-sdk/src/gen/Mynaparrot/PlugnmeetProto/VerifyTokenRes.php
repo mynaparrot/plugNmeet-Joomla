@@ -81,8 +81,7 @@ class VerifyTokenRes extends \Google\Protobuf\Internal\Message
      *           echoed from the token claims; web client enters hybrid UI when HYBRID_WEB
      * }
      */
-    public function __construct($data = null)
-    {
+    public function __construct($data = NULL) {
         \GPBMetadata\PlugnmeetCommonApi::initOnce();
         parent::__construct($data);
     }

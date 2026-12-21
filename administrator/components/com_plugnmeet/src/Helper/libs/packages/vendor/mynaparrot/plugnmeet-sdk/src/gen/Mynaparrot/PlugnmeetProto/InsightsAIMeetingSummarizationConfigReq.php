@@ -33,8 +33,7 @@ class InsightsAIMeetingSummarizationConfigReq extends \Google\Protobuf\Internal\
      *     @type string $summarization_prompt
      * }
      */
-    public function __construct($data = null)
-    {
+    public function __construct($data = NULL) {
         \GPBMetadata\PlugnmeetInsights::initOnce();
         parent::__construct($data);
     }

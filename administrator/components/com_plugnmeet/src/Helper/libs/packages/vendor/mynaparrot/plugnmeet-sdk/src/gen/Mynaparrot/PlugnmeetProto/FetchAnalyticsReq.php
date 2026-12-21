@@ -43,8 +43,7 @@ class FetchAnalyticsReq extends \Google\Protobuf\Internal\Message
      *     @type string $order_by
      * }
      */
-    public function __construct($data = null)
-    {
+    public function __construct($data = NULL) {
         \GPBMetadata\PlugnmeetAuthAnalytics::initOnce();
         parent::__construct($data);
     }

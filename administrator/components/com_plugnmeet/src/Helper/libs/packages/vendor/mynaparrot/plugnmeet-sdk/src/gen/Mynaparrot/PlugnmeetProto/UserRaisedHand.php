@@ -36,8 +36,7 @@ class UserRaisedHand extends \Google\Protobuf\Internal\Message
      *           Unix timestamp (in milliseconds)
      * }
      */
-    public function __construct($data = null)
-    {
+    public function __construct($data = NULL) {
         \GPBMetadata\PlugnmeetGenToken::initOnce();
         parent::__construct($data);
     }

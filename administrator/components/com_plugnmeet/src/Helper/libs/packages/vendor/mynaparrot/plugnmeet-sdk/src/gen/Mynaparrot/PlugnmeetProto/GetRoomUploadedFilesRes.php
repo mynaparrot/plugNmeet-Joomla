@@ -38,8 +38,7 @@ class GetRoomUploadedFilesRes extends \Google\Protobuf\Internal\Message
      *     @type \Mynaparrot\PlugnmeetProto\RoomUploadedFileMetadata[] $files
      * }
      */
-    public function __construct($data = null)
-    {
+    public function __construct($data = NULL) {
         \GPBMetadata\PlugnmeetCommonApi::initOnce();
         parent::__construct($data);
     }

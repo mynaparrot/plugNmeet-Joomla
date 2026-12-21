@@ -30,8 +30,7 @@ class DataTrackSchemaEncoding extends \Google\Protobuf\Internal\Message
      *           This must be non-empty and no longer than 32 characters.
      * }
      */
-    public function __construct($data = null)
-    {
+    public function __construct($data = NULL) {
         \GPBMetadata\LivekitModels::initOnce();
         parent::__construct($data);
     }

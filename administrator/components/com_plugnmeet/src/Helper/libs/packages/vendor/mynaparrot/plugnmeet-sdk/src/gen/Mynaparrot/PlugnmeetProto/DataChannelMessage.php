@@ -53,8 +53,7 @@ class DataChannelMessage extends \Google\Protobuf\Internal\Message
      *     @type string $bin_message
      * }
      */
-    public function __construct($data = null)
-    {
+    public function __construct($data = NULL) {
         \GPBMetadata\PlugnmeetDatamessage::initOnce();
         parent::__construct($data);
     }

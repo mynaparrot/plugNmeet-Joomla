@@ -28,8 +28,7 @@ class PollShare extends \Google\Protobuf\Internal\Message
      *     @type string[] $poll_ids
      * }
      */
-    public function __construct($data = null)
-    {
+    public function __construct($data = NULL) {
         \GPBMetadata\PlugnmeetBreakoutRoom::initOnce();
         parent::__construct($data);
     }

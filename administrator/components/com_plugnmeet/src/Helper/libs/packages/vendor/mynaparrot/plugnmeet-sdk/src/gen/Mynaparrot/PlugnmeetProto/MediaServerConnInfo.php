@@ -51,8 +51,7 @@ class MediaServerConnInfo extends \Google\Protobuf\Internal\Message
      *           LiveKit JWT for the [userID]-native publish-only twin; only set when the session is HYBRID_WEB
      * }
      */
-    public function __construct($data = null)
-    {
+    public function __construct($data = NULL) {
         \GPBMetadata\PlugnmeetNatsMsg::initOnce();
         parent::__construct($data);
     }

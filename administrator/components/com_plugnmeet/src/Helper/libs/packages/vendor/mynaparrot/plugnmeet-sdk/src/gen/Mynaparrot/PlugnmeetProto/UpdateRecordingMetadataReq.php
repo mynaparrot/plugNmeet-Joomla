@@ -33,8 +33,7 @@ class UpdateRecordingMetadataReq extends \Google\Protobuf\Internal\Message
      *     @type \Mynaparrot\PlugnmeetProto\RecordingMetadata $metadata
      * }
      */
-    public function __construct($data = null)
-    {
+    public function __construct($data = NULL) {
         \GPBMetadata\PlugnmeetAuthRecording::initOnce();
         parent::__construct($data);
     }

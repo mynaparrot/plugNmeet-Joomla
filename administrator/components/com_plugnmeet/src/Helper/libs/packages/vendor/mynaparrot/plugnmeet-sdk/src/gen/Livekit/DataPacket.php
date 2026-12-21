@@ -77,8 +77,7 @@ class DataPacket extends \Google\Protobuf\Internal\Message
      *           sid of the user that sent the message
      * }
      */
-    public function __construct($data = null)
-    {
+    public function __construct($data = NULL) {
         \GPBMetadata\LivekitModels::initOnce();
         parent::__construct($data);
     }

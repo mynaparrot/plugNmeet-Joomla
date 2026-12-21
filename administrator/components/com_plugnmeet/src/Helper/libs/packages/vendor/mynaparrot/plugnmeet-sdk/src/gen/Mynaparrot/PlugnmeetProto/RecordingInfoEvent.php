@@ -48,8 +48,7 @@ class RecordingInfoEvent extends \Google\Protobuf\Internal\Message
      *     @type float $file_size
      * }
      */
-    public function __construct($data = null)
-    {
+    public function __construct($data = NULL) {
         \GPBMetadata\PlugnmeetCommon::initOnce();
         parent::__construct($data);
     }

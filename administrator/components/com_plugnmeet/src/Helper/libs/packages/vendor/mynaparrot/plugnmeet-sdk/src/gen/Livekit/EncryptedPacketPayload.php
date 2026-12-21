@@ -32,8 +32,7 @@ class EncryptedPacketPayload extends \Google\Protobuf\Internal\Message
      *     @type \Livekit\DataStream\Trailer $stream_trailer
      * }
      */
-    public function __construct($data = null)
-    {
+    public function __construct($data = NULL) {
         \GPBMetadata\LivekitModels::initOnce();
         parent::__construct($data);
     }

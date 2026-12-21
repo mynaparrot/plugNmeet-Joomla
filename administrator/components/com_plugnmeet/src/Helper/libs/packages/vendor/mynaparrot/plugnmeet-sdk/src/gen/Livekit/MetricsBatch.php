@@ -64,8 +64,7 @@ class MetricsBatch extends \Google\Protobuf\Internal\Message
      *     @type \Livekit\EventMetric[] $events
      * }
      */
-    public function __construct($data = null)
-    {
+    public function __construct($data = NULL) {
         \GPBMetadata\LivekitMetrics::initOnce();
         parent::__construct($data);
     }

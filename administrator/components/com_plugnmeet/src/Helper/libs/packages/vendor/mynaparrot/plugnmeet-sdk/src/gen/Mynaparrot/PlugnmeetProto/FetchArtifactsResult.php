@@ -55,8 +55,7 @@ class FetchArtifactsResult extends \Google\Protobuf\Internal\Message
      *     @type \Mynaparrot\PlugnmeetProto\ArtifactInfo[] $artifacts_list
      * }
      */
-    public function __construct($data = null)
-    {
+    public function __construct($data = NULL) {
         \GPBMetadata\PlugnmeetAuthArtifact::initOnce();
         parent::__construct($data);
     }

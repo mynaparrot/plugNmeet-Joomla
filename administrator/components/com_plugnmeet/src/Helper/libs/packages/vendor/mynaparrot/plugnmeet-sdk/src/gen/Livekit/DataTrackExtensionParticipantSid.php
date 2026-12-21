@@ -33,8 +33,7 @@ class DataTrackExtensionParticipantSid extends \Google\Protobuf\Internal\Message
      *     @type string $participant_sid
      * }
      */
-    public function __construct($data = null)
-    {
+    public function __construct($data = NULL) {
         \GPBMetadata\LivekitModels::initOnce();
         parent::__construct($data);
     }

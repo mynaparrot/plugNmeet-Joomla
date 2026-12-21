@@ -28,8 +28,7 @@ class VerifyTokenReq extends \Google\Protobuf\Internal\Message
      *     @type bool $is_production
      * }
      */
-    public function __construct($data = null)
-    {
+    public function __construct($data = NULL) {
         \GPBMetadata\PlugnmeetCommonApi::initOnce();
         parent::__construct($data);
     }

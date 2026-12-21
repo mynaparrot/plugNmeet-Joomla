@@ -38,8 +38,7 @@ class BackToMainRoomReq extends \Google\Protobuf\Internal\Message
      *     @type string $parent_room_id
      * }
      */
-    public function __construct($data = null)
-    {
+    public function __construct($data = NULL) {
         \GPBMetadata\PlugnmeetBreakoutRoom::initOnce();
         parent::__construct($data);
     }

@@ -43,8 +43,7 @@ class DisplayExternalLinkFeatures extends \Google\Protobuf\Internal\Message
      *     @type string $shared_by
      * }
      */
-    public function __construct($data = null)
-    {
+    public function __construct($data = NULL) {
         \GPBMetadata\PlugnmeetCreateRoom::initOnce();
         parent::__construct($data);
     }

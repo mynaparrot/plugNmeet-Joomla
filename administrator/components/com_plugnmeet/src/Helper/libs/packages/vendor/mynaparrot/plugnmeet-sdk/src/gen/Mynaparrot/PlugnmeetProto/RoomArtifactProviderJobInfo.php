@@ -35,8 +35,7 @@ class RoomArtifactProviderJobInfo extends \Google\Protobuf\Internal\Message
      *     @type string $file_name
      * }
      */
-    public function __construct($data = null)
-    {
+    public function __construct($data = NULL) {
         \GPBMetadata\PlugnmeetRoomArtifacts::initOnce();
         parent::__construct($data);
     }

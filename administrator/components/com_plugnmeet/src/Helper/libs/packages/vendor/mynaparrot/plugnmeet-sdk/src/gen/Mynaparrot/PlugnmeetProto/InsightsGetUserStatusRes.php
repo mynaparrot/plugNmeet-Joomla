@@ -53,8 +53,7 @@ class InsightsGetUserStatusRes extends \Google\Protobuf\Internal\Message
      *     @type bool $allowed_transcription_storage
      * }
      */
-    public function __construct($data = null)
-    {
+    public function __construct($data = NULL) {
         \GPBMetadata\PlugnmeetInsights::initOnce();
         parent::__construct($data);
     }

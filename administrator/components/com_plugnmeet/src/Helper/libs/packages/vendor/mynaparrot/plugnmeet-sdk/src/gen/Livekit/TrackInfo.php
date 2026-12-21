@@ -161,8 +161,7 @@ class TrackInfo extends \Google\Protobuf\Internal\Message
      *     @type int[] $packet_trailer_features
      * }
      */
-    public function __construct($data = null)
-    {
+    public function __construct($data = NULL) {
         \GPBMetadata\LivekitModels::initOnce();
         parent::__construct($data);
     }

@@ -33,8 +33,7 @@ class GenerateTokenReq extends \Google\Protobuf\Internal\Message
      *     @type \Mynaparrot\PlugnmeetProto\UserInfo $user_info
      * }
      */
-    public function __construct($data = null)
-    {
+    public function __construct($data = NULL) {
         \GPBMetadata\PlugnmeetGenToken::initOnce();
         parent::__construct($data);
     }

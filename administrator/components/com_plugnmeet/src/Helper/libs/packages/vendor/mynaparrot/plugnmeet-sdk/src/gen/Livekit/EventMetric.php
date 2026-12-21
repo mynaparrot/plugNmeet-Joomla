@@ -83,8 +83,7 @@ class EventMetric extends \Google\Protobuf\Internal\Message
      *           index into 'str_data'
      * }
      */
-    public function __construct($data = null)
-    {
+    public function __construct($data = NULL) {
         \GPBMetadata\LivekitMetrics::initOnce();
         parent::__construct($data);
     }

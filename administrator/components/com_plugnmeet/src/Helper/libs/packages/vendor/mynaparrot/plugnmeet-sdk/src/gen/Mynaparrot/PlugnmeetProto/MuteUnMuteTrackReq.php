@@ -53,8 +53,7 @@ class MuteUnMuteTrackReq extends \Google\Protobuf\Internal\Message
      *     @type string $Requested_user_id
      * }
      */
-    public function __construct($data = null)
-    {
+    public function __construct($data = NULL) {
         \GPBMetadata\PlugnmeetCommonApi::initOnce();
         parent::__construct($data);
     }

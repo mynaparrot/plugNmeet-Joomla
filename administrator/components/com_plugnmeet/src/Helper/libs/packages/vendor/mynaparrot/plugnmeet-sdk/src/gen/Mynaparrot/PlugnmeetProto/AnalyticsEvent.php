@@ -28,8 +28,7 @@ class AnalyticsEvent extends \Google\Protobuf\Internal\Message
      *     @type string $file_id
      * }
      */
-    public function __construct($data = null)
-    {
+    public function __construct($data = NULL) {
         \GPBMetadata\PlugnmeetCommon::initOnce();
         parent::__construct($data);
     }

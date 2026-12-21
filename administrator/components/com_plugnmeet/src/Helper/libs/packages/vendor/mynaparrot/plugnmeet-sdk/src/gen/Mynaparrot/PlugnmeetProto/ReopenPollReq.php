@@ -38,8 +38,7 @@ class ReopenPollReq extends \Google\Protobuf\Internal\Message
      *     @type string $poll_id
      * }
      */
-    public function __construct($data = null)
-    {
+    public function __construct($data = NULL) {
         \GPBMetadata\PlugnmeetPolls::initOnce();
         parent::__construct($data);
     }

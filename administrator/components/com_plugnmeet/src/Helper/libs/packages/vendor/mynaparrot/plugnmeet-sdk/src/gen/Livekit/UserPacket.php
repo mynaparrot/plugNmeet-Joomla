@@ -101,8 +101,7 @@ class UserPacket extends \Google\Protobuf\Internal\Message
      *           added by SDK to enable de-duping of messages, for INTERNAL USE ONLY
      * }
      */
-    public function __construct($data = null)
-    {
+    public function __construct($data = NULL) {
         \GPBMetadata\LivekitModels::initOnce();
         parent::__construct($data);
     }

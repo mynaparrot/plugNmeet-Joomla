@@ -56,8 +56,7 @@ class RpcRequest extends \Google\Protobuf\Internal\Message
      *           Compressed payload data. When set, this field is used instead of `payload`.
      * }
      */
-    public function __construct($data = null)
-    {
+    public function __construct($data = NULL) {
         \GPBMetadata\LivekitModels::initOnce();
         parent::__construct($data);
     }

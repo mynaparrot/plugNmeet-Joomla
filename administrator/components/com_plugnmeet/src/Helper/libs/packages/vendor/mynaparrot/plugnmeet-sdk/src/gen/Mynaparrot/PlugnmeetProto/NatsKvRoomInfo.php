@@ -63,8 +63,7 @@ class NatsKvRoomInfo extends \Google\Protobuf\Internal\Message
      *     @type int|string $created_at
      * }
      */
-    public function __construct($data = null)
-    {
+    public function __construct($data = NULL) {
         \GPBMetadata\PlugnmeetNatsMsg::initOnce();
         parent::__construct($data);
     }

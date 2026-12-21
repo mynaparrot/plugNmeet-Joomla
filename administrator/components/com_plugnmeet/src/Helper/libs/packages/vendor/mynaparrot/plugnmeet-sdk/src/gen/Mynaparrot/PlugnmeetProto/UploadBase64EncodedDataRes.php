@@ -53,8 +53,7 @@ class UploadBase64EncodedDataRes extends \Google\Protobuf\Internal\Message
      *     @type string $file_mime_type
      * }
      */
-    public function __construct($data = null)
-    {
+    public function __construct($data = NULL) {
         \GPBMetadata\PlugnmeetCommonApi::initOnce();
         parent::__construct($data);
     }

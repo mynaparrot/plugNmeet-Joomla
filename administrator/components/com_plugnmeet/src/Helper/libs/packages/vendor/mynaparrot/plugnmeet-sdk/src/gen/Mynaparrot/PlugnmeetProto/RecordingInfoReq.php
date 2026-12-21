@@ -28,8 +28,7 @@ class RecordingInfoReq extends \Google\Protobuf\Internal\Message
      *     @type string $record_id
      * }
      */
-    public function __construct($data = null)
-    {
+    public function __construct($data = NULL) {
         \GPBMetadata\PlugnmeetAuthRecording::initOnce();
         parent::__construct($data);
     }

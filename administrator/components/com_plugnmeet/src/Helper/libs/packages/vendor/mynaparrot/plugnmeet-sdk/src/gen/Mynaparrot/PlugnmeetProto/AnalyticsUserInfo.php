@@ -53,8 +53,7 @@ class AnalyticsUserInfo extends \Google\Protobuf\Internal\Message
      *     @type \Mynaparrot\PlugnmeetProto\AnalyticsEventData[] $events
      * }
      */
-    public function __construct($data = null)
-    {
+    public function __construct($data = NULL) {
         \GPBMetadata\PlugnmeetAnalytics::initOnce();
         parent::__construct($data);
     }

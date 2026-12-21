@@ -33,8 +33,7 @@ class SubscribedAudioCodec extends \Google\Protobuf\Internal\Message
      *     @type bool $enabled
      * }
      */
-    public function __construct($data = null)
-    {
+    public function __construct($data = NULL) {
         \GPBMetadata\LivekitModels::initOnce();
         parent::__construct($data);
     }

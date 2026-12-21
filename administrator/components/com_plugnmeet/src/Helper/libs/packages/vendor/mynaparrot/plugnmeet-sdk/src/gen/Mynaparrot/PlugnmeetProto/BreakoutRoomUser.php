@@ -38,8 +38,7 @@ class BreakoutRoomUser extends \Google\Protobuf\Internal\Message
      *     @type bool $joined
      * }
      */
-    public function __construct($data = null)
-    {
+    public function __construct($data = NULL) {
         \GPBMetadata\PlugnmeetBreakoutRoom::initOnce();
         parent::__construct($data);
     }

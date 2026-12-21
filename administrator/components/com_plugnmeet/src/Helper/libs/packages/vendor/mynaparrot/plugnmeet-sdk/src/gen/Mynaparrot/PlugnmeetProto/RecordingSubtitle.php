@@ -33,8 +33,7 @@ class RecordingSubtitle extends \Google\Protobuf\Internal\Message
      *     @type string $url
      * }
      */
-    public function __construct($data = null)
-    {
+    public function __construct($data = NULL) {
         \GPBMetadata\PlugnmeetRecording::initOnce();
         parent::__construct($data);
     }

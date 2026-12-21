@@ -48,8 +48,7 @@ class RemoveParticipantReq extends \Google\Protobuf\Internal\Message
      *     @type bool $block_user
      * }
      */
-    public function __construct($data = null)
-    {
+    public function __construct($data = NULL) {
         \GPBMetadata\PlugnmeetCommonApi::initOnce();
         parent::__construct($data);
     }

@@ -38,8 +38,7 @@ class BroadcastToRoomNotificationMsg extends \Google\Protobuf\Internal\Message
      *     @type bool $with_sound
      * }
      */
-    public function __construct($data = null)
-    {
+    public function __construct($data = NULL) {
         \GPBMetadata\PlugnmeetAuthRoom::initOnce();
         parent::__construct($data);
     }

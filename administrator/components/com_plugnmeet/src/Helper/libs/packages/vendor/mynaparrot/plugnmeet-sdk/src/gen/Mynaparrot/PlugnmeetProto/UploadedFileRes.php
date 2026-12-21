@@ -63,8 +63,7 @@ class UploadedFileRes extends \Google\Protobuf\Internal\Message
      *     @type int $file_type
      * }
      */
-    public function __construct($data = null)
-    {
+    public function __construct($data = NULL) {
         \GPBMetadata\PlugnmeetCommonApi::initOnce();
         parent::__construct($data);
     }

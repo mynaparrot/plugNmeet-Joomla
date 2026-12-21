@@ -48,8 +48,7 @@ class AnalyticsInfo extends \Google\Protobuf\Internal\Message
      *     @type int|string $creation_time
      * }
      */
-    public function __construct($data = null)
-    {
+    public function __construct($data = NULL) {
         \GPBMetadata\PlugnmeetAuthAnalytics::initOnce();
         parent::__construct($data);
     }

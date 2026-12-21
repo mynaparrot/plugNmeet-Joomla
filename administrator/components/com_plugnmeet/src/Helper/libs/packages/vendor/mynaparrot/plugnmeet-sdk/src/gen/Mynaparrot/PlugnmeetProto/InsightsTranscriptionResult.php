@@ -61,8 +61,7 @@ class InsightsTranscriptionResult extends \Google\Protobuf\Internal\Message
      *           A map of target language -> translated text
      * }
      */
-    public function __construct($data = null)
-    {
+    public function __construct($data = NULL) {
         \GPBMetadata\PlugnmeetInsights::initOnce();
         parent::__construct($data);
     }

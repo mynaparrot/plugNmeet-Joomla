@@ -40,8 +40,7 @@ class RoomArtifactWebhookEvent extends \Google\Protobuf\Internal\Message
      *     @type \Mynaparrot\PlugnmeetProto\RoomArtifactMetadata $metadata
      * }
      */
-    public function __construct($data = null)
-    {
+    public function __construct($data = NULL) {
         \GPBMetadata\PlugnmeetRoomArtifacts::initOnce();
         parent::__construct($data);
     }

@@ -40,8 +40,7 @@ class NativeBridgeTrackState extends \Google\Protobuf\Internal\Message
      *     @type int $source
      * }
      */
-    public function __construct($data = null)
-    {
+    public function __construct($data = NULL) {
         \GPBMetadata\PlugnmeetNativeBridge::initOnce();
         parent::__construct($data);
     }

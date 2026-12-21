@@ -48,8 +48,7 @@ class EndToEndEncryptionFeatures extends \Google\Protobuf\Internal\Message
      *     @type bool $enabled_self_insert_encryption_key
      * }
      */
-    public function __construct($data = null)
-    {
+    public function __construct($data = NULL) {
         \GPBMetadata\PlugnmeetCreateRoom::initOnce();
         parent::__construct($data);
     }

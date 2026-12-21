@@ -41,8 +41,7 @@ class Transcription extends \Google\Protobuf\Internal\Message
      *     @type \Livekit\TranscriptionSegment[] $segments
      * }
      */
-    public function __construct($data = null)
-    {
+    public function __construct($data = NULL) {
         \GPBMetadata\LivekitModels::initOnce();
         parent::__construct($data);
     }

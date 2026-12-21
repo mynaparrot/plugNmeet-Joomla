@@ -41,8 +41,7 @@ class PreassignedBreakoutRoom extends \Google\Protobuf\Internal\Message
      *           internal usage field
      * }
      */
-    public function __construct($data = null)
-    {
+    public function __construct($data = NULL) {
         \GPBMetadata\PlugnmeetCreateRoom::initOnce();
         parent::__construct($data);
     }

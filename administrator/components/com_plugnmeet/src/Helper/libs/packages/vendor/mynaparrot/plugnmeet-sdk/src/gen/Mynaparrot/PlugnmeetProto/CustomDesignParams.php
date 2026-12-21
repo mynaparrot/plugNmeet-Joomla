@@ -73,8 +73,7 @@ class CustomDesignParams extends \Google\Protobuf\Internal\Message
      *     @type string $custom_logo
      * }
      */
-    public function __construct($data = null)
-    {
+    public function __construct($data = NULL) {
         \GPBMetadata\PlugnmeetGenToken::initOnce();
         parent::__construct($data);
     }

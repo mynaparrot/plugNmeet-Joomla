@@ -33,8 +33,7 @@ class DataTrackSubscriptionOptions extends \Google\Protobuf\Internal\Message
      *           If omitted, the subscriber defaults to the publisher's fps
      * }
      */
-    public function __construct($data = null)
-    {
+    public function __construct($data = NULL) {
         \GPBMetadata\LivekitModels::initOnce();
         parent::__construct($data);
     }

@@ -28,8 +28,7 @@ class RpcAck extends \Google\Protobuf\Internal\Message
      *     @type string $request_id
      * }
      */
-    public function __construct($data = null)
-    {
+    public function __construct($data = NULL) {
         \GPBMetadata\LivekitModels::initOnce();
         parent::__construct($data);
     }

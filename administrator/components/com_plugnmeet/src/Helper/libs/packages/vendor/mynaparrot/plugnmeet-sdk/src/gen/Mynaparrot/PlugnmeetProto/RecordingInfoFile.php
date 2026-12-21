@@ -78,8 +78,7 @@ class RecordingInfoFile extends \Google\Protobuf\Internal\Message
      *     @type int|string $creation_time
      * }
      */
-    public function __construct($data = null)
-    {
+    public function __construct($data = NULL) {
         \GPBMetadata\PlugnmeetRecording::initOnce();
         parent::__construct($data);
     }

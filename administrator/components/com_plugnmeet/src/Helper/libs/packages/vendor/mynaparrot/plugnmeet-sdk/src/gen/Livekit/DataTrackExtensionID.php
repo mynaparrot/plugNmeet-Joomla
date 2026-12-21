@@ -17,22 +17,12 @@ class DataTrackExtensionID
      */
     const DTEI_INVALID = 0;
     /**
-     * Generated from protobuf enum <code>DTEI_E2EE = 1;</code>
+     * Generated from protobuf enum <code>DTEI_PARTICIPANT_SID = 1;</code>
      */
-    const DTEI_E2EE = 1;
-    /**
-     * Generated from protobuf enum <code>DTEI_USER_TIMESTAMP = 2;</code>
-     */
-    const DTEI_USER_TIMESTAMP = 2;
-    /**
-     * Generated from protobuf enum <code>DTEI_PARTICIPANT_SID = 255;</code>
-     */
-    const DTEI_PARTICIPANT_SID = 255;
+    const DTEI_PARTICIPANT_SID = 1;
 
     private static $valueToName = [
         self::DTEI_INVALID => 'DTEI_INVALID',
-        self::DTEI_E2EE => 'DTEI_E2EE',
-        self::DTEI_USER_TIMESTAMP => 'DTEI_USER_TIMESTAMP',
         self::DTEI_PARTICIPANT_SID => 'DTEI_PARTICIPANT_SID',
     ];
 

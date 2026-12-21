@@ -33,8 +33,7 @@ class WaitingRoomFeatures extends \Google\Protobuf\Internal\Message
      *     @type string $waiting_room_msg
      * }
      */
-    public function __construct($data = null)
-    {
+    public function __construct($data = NULL) {
         \GPBMetadata\PlugnmeetCreateRoom::initOnce();
         parent::__construct($data);
     }

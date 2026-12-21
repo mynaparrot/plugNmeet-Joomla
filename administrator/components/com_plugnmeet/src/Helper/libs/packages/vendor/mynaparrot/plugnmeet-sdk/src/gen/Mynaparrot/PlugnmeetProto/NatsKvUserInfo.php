@@ -81,8 +81,7 @@ class NatsKvUserInfo extends \Google\Protobuf\Internal\Message
      *           session client type; Default: WEB
      * }
      */
-    public function __construct($data = null)
-    {
+    public function __construct($data = NULL) {
         \GPBMetadata\PlugnmeetNatsMsg::initOnce();
         parent::__construct($data);
     }

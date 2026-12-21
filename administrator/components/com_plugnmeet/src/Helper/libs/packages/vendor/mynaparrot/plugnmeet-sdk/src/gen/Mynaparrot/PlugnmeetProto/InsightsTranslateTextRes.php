@@ -38,8 +38,7 @@ class InsightsTranslateTextRes extends \Google\Protobuf\Internal\Message
      *     @type \Mynaparrot\PlugnmeetProto\InsightsTextTranslationResult $result
      * }
      */
-    public function __construct($data = null)
-    {
+    public function __construct($data = NULL) {
         \GPBMetadata\PlugnmeetInsights::initOnce();
         parent::__construct($data);
     }

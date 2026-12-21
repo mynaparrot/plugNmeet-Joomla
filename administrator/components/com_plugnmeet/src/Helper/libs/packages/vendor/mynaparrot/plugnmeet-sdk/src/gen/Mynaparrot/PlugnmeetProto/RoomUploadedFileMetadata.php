@@ -63,8 +63,7 @@ class RoomUploadedFileMetadata extends \Google\Protobuf\Internal\Message
      *     @type int $total_pages
      * }
      */
-    public function __construct($data = null)
-    {
+    public function __construct($data = NULL) {
         \GPBMetadata\PlugnmeetCommonApi::initOnce();
         parent::__construct($data);
     }

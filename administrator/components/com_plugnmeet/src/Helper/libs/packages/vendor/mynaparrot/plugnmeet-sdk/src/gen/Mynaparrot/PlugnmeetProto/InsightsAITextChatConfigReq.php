@@ -53,8 +53,7 @@ class InsightsAITextChatConfigReq extends \Google\Protobuf\Internal\Message
      *     @type bool $is_poll_ai_disabled
      * }
      */
-    public function __construct($data = null)
-    {
+    public function __construct($data = NULL) {
         \GPBMetadata\PlugnmeetInsights::initOnce();
         parent::__construct($data);
     }

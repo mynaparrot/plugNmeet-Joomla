@@ -48,8 +48,7 @@ class FetchPastRoomsResult extends \Google\Protobuf\Internal\Message
      *     @type \Mynaparrot\PlugnmeetProto\PastRoomInfo[] $rooms_list
      * }
      */
-    public function __construct($data = null)
-    {
+    public function __construct($data = NULL) {
         \GPBMetadata\PlugnmeetAuthRoom::initOnce();
         parent::__construct($data);
     }

@@ -61,8 +61,7 @@ class TurnCredentials extends \Google\Protobuf\Internal\Message
      *     @type \Mynaparrot\PlugnmeetProto\FallbackOnFlapping $fallback_on_flapping
      * }
      */
-    public function __construct($data = null)
-    {
+    public function __construct($data = NULL) {
         \GPBMetadata\PlugnmeetNatsMsg::initOnce();
         parent::__construct($data);
     }

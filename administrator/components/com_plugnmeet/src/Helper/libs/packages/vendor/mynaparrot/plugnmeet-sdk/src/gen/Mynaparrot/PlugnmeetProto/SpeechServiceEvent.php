@@ -33,8 +33,7 @@ class SpeechServiceEvent extends \Google\Protobuf\Internal\Message
      *     @type int|string $total_usage
      * }
      */
-    public function __construct($data = null)
-    {
+    public function __construct($data = NULL) {
         \GPBMetadata\PlugnmeetCommon::initOnce();
         parent::__construct($data);
     }

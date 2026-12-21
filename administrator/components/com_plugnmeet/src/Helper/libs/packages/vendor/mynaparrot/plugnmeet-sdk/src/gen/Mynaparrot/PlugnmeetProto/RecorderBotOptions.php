@@ -39,8 +39,7 @@ class RecorderBotOptions extends \Google\Protobuf\Internal\Message
      *           duration in seconds. After this duration, the chat panel will be closed.
      * }
      */
-    public function __construct($data = null)
-    {
+    public function __construct($data = NULL) {
         \GPBMetadata\PlugnmeetRecording::initOnce();
         parent::__construct($data);
     }

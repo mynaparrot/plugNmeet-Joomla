@@ -48,8 +48,7 @@ class FetchAnalyticsResult extends \Google\Protobuf\Internal\Message
      *     @type \Mynaparrot\PlugnmeetProto\AnalyticsInfo[] $analytics_list
      * }
      */
-    public function __construct($data = null)
-    {
+    public function __construct($data = NULL) {
         \GPBMetadata\PlugnmeetAuthAnalytics::initOnce();
         parent::__construct($data);
     }

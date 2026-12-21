@@ -43,8 +43,7 @@ class ChatFeatures extends \Google\Protobuf\Internal\Message
      *     @type int|string $max_file_size
      * }
      */
-    public function __construct($data = null)
-    {
+    public function __construct($data = NULL) {
         \GPBMetadata\PlugnmeetCreateRoom::initOnce();
         parent::__construct($data);
     }

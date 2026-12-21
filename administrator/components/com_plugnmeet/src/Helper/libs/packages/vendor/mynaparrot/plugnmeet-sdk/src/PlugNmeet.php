@@ -166,7 +166,7 @@ class PlugNmeet
         if ($res->status) {
             $output->mergeFromJsonString($res->response, true);
         } else {
-            $this->setFailure($res, $output);
+            $output->setStatus(false)->setMsg($res->response)->setStatusCode($res->status_code);
         }
         return $output;
     }
@@ -187,7 +187,7 @@ class PlugNmeet
         if ($res->status) {
             $output->mergeFromJsonString($res->response, true);
         } else {
-            $this->setFailure($res, $output);
+            $output->setStatus(false)->setMsg($res->response)->setStatusCode($res->status_code);
         }
         return $output;
     }
@@ -208,7 +208,7 @@ class PlugNmeet
         if ($res->status) {
             $output->mergeFromJsonString($res->response, true);
         } else {
-            $this->setFailure($res, $output);
+            $output->setStatus(false)->setMsg($res->response)->setStatusCode($res->status_code);
         }
         return $output;
     }
@@ -230,7 +230,7 @@ class PlugNmeet
         if ($res->status) {
             $output->mergeFromJsonString($res->response, true);
         } else {
-            $this->setFailure($res, $output);
+            $output->setStatus(false)->setMsg($res->response)->setStatusCode($res->status_code);
         }
         return $output;
     }
@@ -248,7 +248,7 @@ class PlugNmeet
         if ($res->status) {
             $output->mergeFromJsonString($res->response, true);
         } else {
-            $this->setFailure($res, $output);
+            $output->setStatus(false)->setMsg($res->response)->setStatusCode($res->status_code);
         }
         return $output;
     }
@@ -269,7 +269,7 @@ class PlugNmeet
         if ($res->status) {
             $output->mergeFromJsonString($res->response, true);
         } else {
-            $this->setFailure($res, $output);
+            $output->setStatus(false)->setMsg($res->response)->setStatusCode($res->status_code);
         }
         return $output;
     }
@@ -290,7 +290,7 @@ class PlugNmeet
         if ($res->status) {
             $output->mergeFromJsonString($res->response, true);
         } else {
-            $this->setFailure($res, $output);
+            $output->setStatus(false)->setMsg($res->response)->setStatusCode($res->status_code);
         }
         return $output;
     }
@@ -311,7 +311,7 @@ class PlugNmeet
         if ($res->status) {
             $output->mergeFromJsonString($res->response, true);
         } else {
-            $this->setFailure($res, $output);
+            $output->setStatus(false)->setMsg($res->response);
         }
         return $output;
     }
@@ -364,7 +364,7 @@ class PlugNmeet
         if ($res->status) {
             $output->mergeFromJsonString($res->response, true);
         } else {
-            $this->setFailure($res, $output);
+            $output->setStatus(false)->setMsg($res->response)->setStatusCode($res->status_code);
         }
         return $output;
     }
@@ -385,7 +385,7 @@ class PlugNmeet
         if ($res->status) {
             $output->mergeFromJsonString($res->response, true);
         } else {
-            $this->setFailure($res, $output);
+            $output->setStatus(false)->setMsg($res->response)->setStatusCode($res->status_code);
         }
         return $output;
     }
@@ -406,7 +406,7 @@ class PlugNmeet
         if ($res->status) {
             $output->mergeFromJsonString($res->response, true);
         } else {
-            $this->setFailure($res, $output);
+            $output->setStatus(false)->setMsg($res->response)->setStatusCode($res->status_code);
         }
         return $output;
     }
@@ -427,7 +427,7 @@ class PlugNmeet
         if ($res->status) {
             $output->mergeFromJsonString($res->response, true);
         } else {
-            $this->setFailure($res, $output);
+            $output->setStatus(false)->setMsg($res->response)->setStatusCode($res->status_code);
         }
         return $output;
     }
@@ -449,7 +449,7 @@ class PlugNmeet
         if ($res->status) {
             $output->mergeFromJsonString($res->response, true);
         } else {
-            $this->setFailure($res, $output);
+            $output->setStatus(false)->setMsg($res->response)->setStatusCode($res->status_code);
         }
         return $output;
     }
@@ -471,7 +471,7 @@ class PlugNmeet
         if ($res->status) {
             $output->mergeFromJsonString($res->response, true);
         } else {
-            $this->setFailure($res, $output);
+            $output->setStatus(false)->setMsg($res->response)->setStatusCode($res->status_code);
         }
         return $output;
     }
@@ -492,7 +492,7 @@ class PlugNmeet
         if ($res->status) {
             $output->mergeFromJsonString($res->response, true);
         } else {
-            $this->setFailure($res, $output);
+            $output->setStatus(false)->setMsg($res->response)->setStatusCode($res->status_code);
         }
         return $output;
     }
@@ -514,7 +514,7 @@ class PlugNmeet
         if ($res->status) {
             $output->mergeFromJsonString($res->response, true);
         } else {
-            $this->setFailure($res, $output);
+            $output->setStatus(false)->setMsg($res->response)->setStatusCode($res->status_code);
         }
         return $output;
     }
@@ -535,7 +535,7 @@ class PlugNmeet
         if ($res->status) {
             $output->mergeFromJsonString($res->response, true);
         } else {
-            $this->setFailure($res, $output);
+            $output->setStatus(false)->setMsg($res->response)->setStatusCode($res->status_code);
         }
         return $output;
     }
@@ -556,7 +556,7 @@ class PlugNmeet
         if ($res->status) {
             $output->mergeFromJsonString($res->response, true);
         } else {
-            $this->setFailure($res, $output);
+            $output->setStatus(false)->setMsg($res->response)->setStatusCode($res->status_code);
         }
         return $output;
     }
@@ -577,7 +577,7 @@ class PlugNmeet
         if ($res->status) {
             $output->mergeFromJsonString($res->response, true);
         } else {
-            $this->setFailure($res, $output);
+            $output->setStatus(false)->setMsg($res->response)->setStatusCode($res->status_code);
         }
         return $output;
     }
@@ -599,7 +599,7 @@ class PlugNmeet
         if ($res->status) {
             $output->mergeFromJsonString($res->response, true);
         } else {
-            $this->setFailure($res, $output);
+            $output->setStatus(false)->setMsg($res->response)->setStatusCode($res->status_code);
         }
         return $output;
     }
@@ -621,7 +621,7 @@ class PlugNmeet
         if ($res->status) {
             $output->mergeFromJsonString($res->response, true);
         } else {
-            $this->setFailure($res, $output);
+            $output->setStatus(false)->setMsg($res->response)->setStatusCode($res->status_code);
         }
         return $output;
     }
@@ -643,7 +643,7 @@ class PlugNmeet
         if ($res->status) {
             $output->mergeFromJsonString($res->response, true);
         } else {
-            $this->setFailure($res, $output);
+            $output->setStatus(false)->setMsg($res->response)->setStatusCode($res->status_code);
         }
         return $output;
     }
@@ -666,7 +666,7 @@ class PlugNmeet
         if ($res->status) {
             $output->mergeFromJsonString($res->response, true);
         } else {
-            $this->setFailure($res, $output);
+            $output->setStatus(false)->setMsg($res->response)->setStatusCode($res->status_code);
         }
         return $output;
     }
@@ -684,7 +684,7 @@ class PlugNmeet
         if ($res->status) {
             $output->mergeFromJsonString($res->response, true);
         } else {
-            $this->setFailure($res, $output);
+            $output->setStatus(false)->setMsg($res->response)->setStatusCode($res->status_code);
         }
         return $output;
     }
@@ -823,24 +823,6 @@ class PlugNmeet
     }
 
     /**
-     * Applies a failed request response to a protobuf response object.
-     *
-     * @param stdClass $res
-     * @param $output
-     */
-    private function setFailure(stdClass $res, $output): void
-    {
-        $output->setStatus(false)->setMsg($res->response);
-
-        if (method_exists($output, 'setStatusCode')) {
-            $output->setStatusCode($res->status_code);
-        }
-        if (!empty($res->msg_key) && method_exists($output, 'setMsgKey')) {
-            $output->setMsgKey($res->msg_key);
-        }
-    }
-
-    /**
      * Extracts a meaningful error response from a Exception.
      *
      * @param string $message
@@ -848,13 +830,11 @@ class PlugNmeet
      */
     private function handleException(string $message, &$output): void
     {
-        $output->msg_key = "";
         try {
             $common = new CommonResponse();
             $common->mergeFromJsonString($message, true);
             $output->status_code = $common->getStatusCode();
             $output->response = $common->getMsg();
-            $output->msg_key = $common->getMsgKey();
         } catch (Exception $e) {
             $output->response = $message;
         }

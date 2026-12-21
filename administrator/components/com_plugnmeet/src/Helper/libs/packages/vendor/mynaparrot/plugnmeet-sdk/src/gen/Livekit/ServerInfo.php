@@ -63,8 +63,7 @@ class ServerInfo extends \Google\Protobuf\Internal\Message
      *     @type int $agent_protocol
      * }
      */
-    public function __construct($data = null)
-    {
+    public function __construct($data = NULL) {
         \GPBMetadata\LivekitModels::initOnce();
         parent::__construct($data);
     }

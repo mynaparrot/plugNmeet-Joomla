@@ -73,8 +73,7 @@ class LtiCustomParameters extends \Google\Protobuf\Internal\Message
      *     @type \Mynaparrot\PlugnmeetProto\LtiCustomDesign $lti_custom_design
      * }
      */
-    public function __construct($data = null)
-    {
+    public function __construct($data = NULL) {
         \GPBMetadata\PlugnmeetLtiV1::initOnce();
         parent::__construct($data);
     }

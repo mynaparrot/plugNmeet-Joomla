@@ -41,8 +41,7 @@ class BroadcastToRoomReq extends \Google\Protobuf\Internal\Message
      *     @type \Mynaparrot\PlugnmeetProto\BroadcastToRoomNotificationMsg $notification_msg
      * }
      */
-    public function __construct($data = null)
-    {
+    public function __construct($data = NULL) {
         \GPBMetadata\PlugnmeetAuthRoom::initOnce();
         parent::__construct($data);
     }

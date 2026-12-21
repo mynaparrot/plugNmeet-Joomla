@@ -109,8 +109,7 @@ class ParticipantPermission extends \Google\Protobuf\Internal\Message
      *           if a participant can manage an agent session via RemoteSession (control and access state)
      * }
      */
-    public function __construct($data = null)
-    {
+    public function __construct($data = NULL) {
         \GPBMetadata\LivekitModels::initOnce();
         parent::__construct($data);
     }

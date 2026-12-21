@@ -47,8 +47,7 @@ class TranscodingTaskPostRecording extends \Google\Protobuf\Internal\Message
      *           The variant of the recording
      * }
      */
-    public function __construct($data = null)
-    {
+    public function __construct($data = NULL) {
         \GPBMetadata\PlugnmeetRecorder::initOnce();
         parent::__construct($data);
     }

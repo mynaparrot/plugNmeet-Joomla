@@ -78,8 +78,7 @@ class ChatMessage extends \Google\Protobuf\Internal\Message
      *     @type \Mynaparrot\PlugnmeetProto\ChatMeta $meta
      * }
      */
-    public function __construct($data = null)
-    {
+    public function __construct($data = NULL) {
         \GPBMetadata\PlugnmeetNatsMsg::initOnce();
         parent::__construct($data);
     }

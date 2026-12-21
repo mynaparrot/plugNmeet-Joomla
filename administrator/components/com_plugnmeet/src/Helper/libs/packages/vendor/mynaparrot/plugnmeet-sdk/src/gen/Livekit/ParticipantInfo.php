@@ -137,8 +137,7 @@ class ParticipantInfo extends \Google\Protobuf\Internal\Message
      *           Lets other participants perform client-side feature detection.
      * }
      */
-    public function __construct($data = null)
-    {
+    public function __construct($data = NULL) {
         \GPBMetadata\LivekitModels::initOnce();
         parent::__construct($data);
     }

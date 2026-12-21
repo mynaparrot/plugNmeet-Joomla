@@ -33,8 +33,7 @@ class UpdateWaitingRoomMessageReq extends \Google\Protobuf\Internal\Message
      *     @type string $msg
      * }
      */
-    public function __construct($data = null)
-    {
+    public function __construct($data = NULL) {
         \GPBMetadata\PlugnmeetCommonApi::initOnce();
         parent::__construct($data);
     }

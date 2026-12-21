@@ -56,8 +56,7 @@ class TranscodingTask extends \Google\Protobuf\Internal\Message
      *     @type \Mynaparrot\PlugnmeetProto\TranscodingTaskMergeRecordings $merge_recordings
      * }
      */
-    public function __construct($data = null)
-    {
+    public function __construct($data = NULL) {
         \GPBMetadata\PlugnmeetRecorder::initOnce();
         parent::__construct($data);
     }

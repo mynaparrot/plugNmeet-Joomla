@@ -33,8 +33,7 @@ class NatsInitialData extends \Google\Protobuf\Internal\Message
      *     @type \Mynaparrot\PlugnmeetProto\NatsKvUserInfo $local_user
      * }
      */
-    public function __construct($data = null)
-    {
+    public function __construct($data = NULL) {
         \GPBMetadata\PlugnmeetNatsMsg::initOnce();
         parent::__construct($data);
     }

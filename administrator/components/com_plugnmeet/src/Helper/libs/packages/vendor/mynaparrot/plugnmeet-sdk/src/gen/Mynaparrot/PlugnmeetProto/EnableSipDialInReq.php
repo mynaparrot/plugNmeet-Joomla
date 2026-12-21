@@ -33,8 +33,7 @@ class EnableSipDialInReq extends \Google\Protobuf\Internal\Message
      *     @type bool $hide_phone_number
      * }
      */
-    public function __construct($data = null)
-    {
+    public function __construct($data = NULL) {
         \GPBMetadata\PlugnmeetCommonApi::initOnce();
         parent::__construct($data);
     }

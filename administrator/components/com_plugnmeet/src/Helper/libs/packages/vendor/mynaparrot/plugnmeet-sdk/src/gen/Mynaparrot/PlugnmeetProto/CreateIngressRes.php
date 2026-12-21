@@ -48,8 +48,7 @@ class CreateIngressRes extends \Google\Protobuf\Internal\Message
      *     @type string $stream_key
      * }
      */
-    public function __construct($data = null)
-    {
+    public function __construct($data = NULL) {
         \GPBMetadata\PlugnmeetIngress::initOnce();
         parent::__construct($data);
     }

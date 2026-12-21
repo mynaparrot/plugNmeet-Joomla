@@ -7,9 +7,9 @@ namespace GPBMetadata;
 
 class PlugnmeetIngress
 {
-    public static bool $is_initialized = false;
+    public static $is_initialized = false;
 
-    public static function initOnce(): void {
+    public static function initOnce() {
         $pool = \Google\Protobuf\Internal\DescriptorPool::getGeneratedPool();
 
         if (static::$is_initialized == true) {

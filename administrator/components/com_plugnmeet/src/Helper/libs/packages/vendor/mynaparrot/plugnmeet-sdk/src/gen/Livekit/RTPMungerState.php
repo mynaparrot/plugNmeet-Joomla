@@ -53,8 +53,7 @@ class RTPMungerState extends \Google\Protobuf\Internal\Message
      *     @type bool $second_last_marker
      * }
      */
-    public function __construct($data = null)
-    {
+    public function __construct($data = NULL) {
         \GPBMetadata\LivekitModels::initOnce();
         parent::__construct($data);
     }

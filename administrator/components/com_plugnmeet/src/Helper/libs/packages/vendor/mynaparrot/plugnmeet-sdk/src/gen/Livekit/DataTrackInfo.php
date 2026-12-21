@@ -71,8 +71,7 @@ class DataTrackInfo extends \Google\Protobuf\Internal\Message
      *           ID of the schema used by frames on this track if the track is typed.
      * }
      */
-    public function __construct($data = null)
-    {
+    public function __construct($data = NULL) {
         \GPBMetadata\LivekitModels::initOnce();
         parent::__construct($data);
     }

@@ -38,8 +38,7 @@ class CreateIngressReq extends \Google\Protobuf\Internal\Message
      *     @type string $room_id
      * }
      */
-    public function __construct($data = null)
-    {
+    public function __construct($data = NULL) {
         \GPBMetadata\PlugnmeetIngress::initOnce();
         parent::__construct($data);
     }

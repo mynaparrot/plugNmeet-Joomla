@@ -38,8 +38,7 @@ class InsightsGetSupportedLanguagesRes extends \Google\Protobuf\Internal\Message
      *     @type \Mynaparrot\PlugnmeetProto\InsightsSupportedLangInfo[] $languages
      * }
      */
-    public function __construct($data = null)
-    {
+    public function __construct($data = NULL) {
         \GPBMetadata\PlugnmeetInsights::initOnce();
         parent::__construct($data);
     }

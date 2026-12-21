@@ -33,8 +33,7 @@ class NativeBridgeE2EE extends \Google\Protobuf\Internal\Message
      *     @type string $key
      * }
      */
-    public function __construct($data = null)
-    {
+    public function __construct($data = NULL) {
         \GPBMetadata\PlugnmeetNativeBridge::initOnce();
         parent::__construct($data);
     }

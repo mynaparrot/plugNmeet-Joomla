@@ -33,8 +33,7 @@ class CopyrightConf extends \Google\Protobuf\Internal\Message
      *     @type string $text
      * }
      */
-    public function __construct($data = null)
-    {
+    public function __construct($data = NULL) {
         \GPBMetadata\PlugnmeetCreateRoom::initOnce();
         parent::__construct($data);
     }

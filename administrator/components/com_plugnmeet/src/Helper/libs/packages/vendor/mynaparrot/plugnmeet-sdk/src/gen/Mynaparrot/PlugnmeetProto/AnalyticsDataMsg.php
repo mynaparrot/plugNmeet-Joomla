@@ -95,8 +95,7 @@ class AnalyticsDataMsg extends \Google\Protobuf\Internal\Message
      *           this extra_data can be use for various purposes like, room or user metadata
      * }
      */
-    public function __construct($data = null)
-    {
+    public function __construct($data = NULL) {
         \GPBMetadata\PlugnmeetAnalytics::initOnce();
         parent::__construct($data);
     }

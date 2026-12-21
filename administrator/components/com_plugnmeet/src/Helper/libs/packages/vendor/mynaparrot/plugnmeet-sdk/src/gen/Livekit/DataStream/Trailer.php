@@ -47,8 +47,7 @@ class Trailer extends \Google\Protobuf\Internal\Message
      *           finalizing updates for the stream, can also include additional insights for errors or endTime for transcription
      * }
      */
-    public function __construct($data = null)
-    {
+    public function __construct($data = NULL) {
         \GPBMetadata\LivekitModels::initOnce();
         parent::__construct($data);
     }

@@ -43,8 +43,7 @@ class SharedNotePadFeatures extends \Google\Protobuf\Internal\Message
      *     @type string $note_pad_id
      * }
      */
-    public function __construct($data = null)
-    {
+    public function __construct($data = NULL) {
         \GPBMetadata\PlugnmeetCreateRoom::initOnce();
         parent::__construct($data);
     }

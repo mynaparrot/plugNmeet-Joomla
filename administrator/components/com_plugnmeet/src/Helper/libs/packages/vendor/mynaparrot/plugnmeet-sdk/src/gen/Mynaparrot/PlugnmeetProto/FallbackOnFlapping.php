@@ -44,8 +44,7 @@ class FallbackOnFlapping extends \Google\Protobuf\Internal\Message
      *           duration in seconds to check for poor connections
      * }
      */
-    public function __construct($data = null)
-    {
+    public function __construct($data = NULL) {
         \GPBMetadata\PlugnmeetNatsMsg::initOnce();
         parent::__construct($data);
     }

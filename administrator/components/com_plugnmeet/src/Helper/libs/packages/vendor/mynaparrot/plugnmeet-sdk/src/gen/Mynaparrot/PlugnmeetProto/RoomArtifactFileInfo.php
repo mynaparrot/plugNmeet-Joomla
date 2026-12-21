@@ -40,8 +40,7 @@ class RoomArtifactFileInfo extends \Google\Protobuf\Internal\Message
      *     @type string $mime_type
      * }
      */
-    public function __construct($data = null)
-    {
+    public function __construct($data = NULL) {
         \GPBMetadata\PlugnmeetRoomArtifacts::initOnce();
         parent::__construct($data);
     }

@@ -30,8 +30,7 @@ class DataBlobKey extends \Google\Protobuf\Internal\Message
      *           Data track schema identifier, blob contains schema definition.
      * }
      */
-    public function __construct($data = null)
-    {
+    public function __construct($data = NULL) {
         \GPBMetadata\LivekitModels::initOnce();
         parent::__construct($data);
     }

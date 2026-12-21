@@ -43,8 +43,7 @@ class PollResponsesResultOptions extends \Google\Protobuf\Internal\Message
      *     @type bool $is_correct
      * }
      */
-    public function __construct($data = null)
-    {
+    public function __construct($data = NULL) {
         \GPBMetadata\PlugnmeetPolls::initOnce();
         parent::__construct($data);
     }

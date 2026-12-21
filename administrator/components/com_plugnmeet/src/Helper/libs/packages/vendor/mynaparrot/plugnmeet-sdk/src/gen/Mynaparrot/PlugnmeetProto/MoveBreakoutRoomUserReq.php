@@ -41,8 +41,7 @@ class MoveBreakoutRoomUserReq extends \Google\Protobuf\Internal\Message
      *     @type string $room_id
      * }
      */
-    public function __construct($data = null)
-    {
+    public function __construct($data = NULL) {
         \GPBMetadata\PlugnmeetBreakoutRoom::initOnce();
         parent::__construct($data);
     }

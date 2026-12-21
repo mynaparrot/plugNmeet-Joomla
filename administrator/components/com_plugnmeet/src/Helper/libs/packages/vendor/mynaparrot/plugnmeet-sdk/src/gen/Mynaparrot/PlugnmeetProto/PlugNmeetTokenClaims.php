@@ -56,8 +56,7 @@ class PlugNmeetTokenClaims extends \Google\Protobuf\Internal\Message
      *           copied from UserInfo at join-token generation
      * }
      */
-    public function __construct($data = null)
-    {
+    public function __construct($data = NULL) {
         \GPBMetadata\PlugnmeetGenToken::initOnce();
         parent::__construct($data);
     }

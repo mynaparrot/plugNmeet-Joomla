@@ -28,8 +28,7 @@ class MergeRecordingsReq extends \Google\Protobuf\Internal\Message
      *           Merge a specific list of recordings from the same room.
      * }
      */
-    public function __construct($data = null)
-    {
+    public function __construct($data = NULL) {
         \GPBMetadata\PlugnmeetAuthRecording::initOnce();
         parent::__construct($data);
     }

@@ -40,8 +40,7 @@ class NativeBridgeMediaStatus extends \Google\Protobuf\Internal\Message
      *     @type string $error
      * }
      */
-    public function __construct($data = null)
-    {
+    public function __construct($data = NULL) {
         \GPBMetadata\PlugnmeetNativeBridge::initOnce();
         parent::__construct($data);
     }

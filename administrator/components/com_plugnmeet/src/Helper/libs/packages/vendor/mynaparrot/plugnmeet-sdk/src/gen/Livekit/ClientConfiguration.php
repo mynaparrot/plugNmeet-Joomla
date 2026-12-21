@@ -50,8 +50,7 @@ class ClientConfiguration extends \Google\Protobuf\Internal\Message
      *     @type int $force_relay
      * }
      */
-    public function __construct($data = null)
-    {
+    public function __construct($data = NULL) {
         \GPBMetadata\LivekitModels::initOnce();
         parent::__construct($data);
     }

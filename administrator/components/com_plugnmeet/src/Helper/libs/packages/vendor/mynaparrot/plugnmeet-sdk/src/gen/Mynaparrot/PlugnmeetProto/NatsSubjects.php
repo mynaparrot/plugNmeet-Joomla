@@ -69,8 +69,7 @@ class NatsSubjects extends \Google\Protobuf\Internal\Message
      *     @type string $data_channel
      * }
      */
-    public function __construct($data = null)
-    {
+    public function __construct($data = NULL) {
         \GPBMetadata\PlugnmeetNatsMsg::initOnce();
         parent::__construct($data);
     }

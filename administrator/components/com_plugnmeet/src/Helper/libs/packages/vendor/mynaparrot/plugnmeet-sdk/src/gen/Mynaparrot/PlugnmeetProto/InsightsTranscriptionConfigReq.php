@@ -58,8 +58,7 @@ class InsightsTranscriptionConfigReq extends \Google\Protobuf\Internal\Message
      *     @type bool $is_enabled_speech_synthesis
      * }
      */
-    public function __construct($data = null)
-    {
+    public function __construct($data = NULL) {
         \GPBMetadata\PlugnmeetInsights::initOnce();
         parent::__construct($data);
     }

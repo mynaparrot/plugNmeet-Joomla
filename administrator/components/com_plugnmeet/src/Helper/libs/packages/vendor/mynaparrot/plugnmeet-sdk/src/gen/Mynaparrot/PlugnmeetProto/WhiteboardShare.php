@@ -38,8 +38,7 @@ class WhiteboardShare extends \Google\Protobuf\Internal\Message
      *     @type int $current_page
      * }
      */
-    public function __construct($data = null)
-    {
+    public function __construct($data = NULL) {
         \GPBMetadata\PlugnmeetBreakoutRoom::initOnce();
         parent::__construct($data);
     }

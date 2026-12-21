@@ -39,8 +39,7 @@ class NativeBridgeMsg extends \Google\Protobuf\Internal\Message
      *     @type \Mynaparrot\PlugnmeetProto\NativeBridgeError $error
      * }
      */
-    public function __construct($data = null)
-    {
+    public function __construct($data = NULL) {
         \GPBMetadata\PlugnmeetNativeBridge::initOnce();
         parent::__construct($data);
     }

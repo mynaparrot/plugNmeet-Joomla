@@ -33,8 +33,7 @@ class PollsStats extends \Google\Protobuf\Internal\Message
      *     @type int|string $total_running
      * }
      */
-    public function __construct($data = null)
-    {
+    public function __construct($data = NULL) {
         \GPBMetadata\PlugnmeetPolls::initOnce();
         parent::__construct($data);
     }

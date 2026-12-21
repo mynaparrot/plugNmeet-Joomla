@@ -65,8 +65,7 @@ class BreakoutRoomRes extends \Google\Protobuf\Internal\Message
      *           online main-room users not in any breakout room (admins only)
      * }
      */
-    public function __construct($data = null)
-    {
+    public function __construct($data = NULL) {
         \GPBMetadata\PlugnmeetBreakoutRoom::initOnce();
         parent::__construct($data);
     }

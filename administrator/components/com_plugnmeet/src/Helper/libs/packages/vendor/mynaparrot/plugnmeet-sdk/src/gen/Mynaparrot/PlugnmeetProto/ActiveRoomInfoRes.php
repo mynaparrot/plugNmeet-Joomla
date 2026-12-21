@@ -48,8 +48,7 @@ class ActiveRoomInfoRes extends \Google\Protobuf\Internal\Message
      *     @type \Livekit\ParticipantInfo[] $participants_info
      * }
      */
-    public function __construct($data = null)
-    {
+    public function __construct($data = NULL) {
         \GPBMetadata\PlugnmeetAuthRoom::initOnce();
         parent::__construct($data);
     }

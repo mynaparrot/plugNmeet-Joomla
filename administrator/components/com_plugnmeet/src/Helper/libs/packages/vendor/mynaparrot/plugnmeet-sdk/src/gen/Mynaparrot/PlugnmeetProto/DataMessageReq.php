@@ -68,8 +68,7 @@ class DataMessageReq extends \Google\Protobuf\Internal\Message
      *     @type bool $is_admin
      * }
      */
-    public function __construct($data = null)
-    {
+    public function __construct($data = NULL) {
         \GPBMetadata\PlugnmeetCommonApi::initOnce();
         parent::__construct($data);
     }

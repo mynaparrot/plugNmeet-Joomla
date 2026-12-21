@@ -41,8 +41,7 @@ class DataBlob extends \Google\Protobuf\Internal\Message
      *           Contents of the data blob. This must not exceed 50 KB.
      * }
      */
-    public function __construct($data = null)
-    {
+    public function __construct($data = NULL) {
         \GPBMetadata\LivekitModels::initOnce();
         parent::__construct($data);
     }

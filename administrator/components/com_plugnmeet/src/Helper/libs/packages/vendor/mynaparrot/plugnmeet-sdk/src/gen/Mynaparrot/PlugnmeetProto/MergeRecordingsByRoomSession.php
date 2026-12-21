@@ -39,8 +39,7 @@ class MergeRecordingsByRoomSession extends \Google\Protobuf\Internal\Message
      *           Optionally exclude some recordings from the merge.
      * }
      */
-    public function __construct($data = null)
-    {
+    public function __construct($data = NULL) {
         \GPBMetadata\PlugnmeetAuthRecording::initOnce();
         parent::__construct($data);
     }

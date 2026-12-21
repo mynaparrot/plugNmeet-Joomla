@@ -63,8 +63,7 @@ class PastRoomInfo extends \Google\Protobuf\Internal\Message
      *     @type string $analytics_file_id
      * }
      */
-    public function __construct($data = null)
-    {
+    public function __construct($data = NULL) {
         \GPBMetadata\PlugnmeetAuthRoom::initOnce();
         parent::__construct($data);
     }

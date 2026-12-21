@@ -63,8 +63,7 @@ class InsightsAITextChatStreamResult extends \Google\Protobuf\Internal\Message
      *     @type int $request_from
      * }
      */
-    public function __construct($data = null)
-    {
+    public function __construct($data = NULL) {
         \GPBMetadata\PlugnmeetInsights::initOnce();
         parent::__construct($data);
     }

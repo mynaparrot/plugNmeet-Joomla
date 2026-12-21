@@ -41,8 +41,7 @@ class BackToMainRoomRes extends \Google\Protobuf\Internal\Message
      *           main room access token
      * }
      */
-    public function __construct($data = null)
-    {
+    public function __construct($data = NULL) {
         \GPBMetadata\PlugnmeetBreakoutRoom::initOnce();
         parent::__construct($data);
     }

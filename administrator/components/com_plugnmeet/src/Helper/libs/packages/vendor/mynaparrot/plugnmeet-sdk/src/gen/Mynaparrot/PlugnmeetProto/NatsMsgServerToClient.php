@@ -43,8 +43,7 @@ class NatsMsgServerToClient extends \Google\Protobuf\Internal\Message
      *     @type string $bin_msg
      * }
      */
-    public function __construct($data = null)
-    {
+    public function __construct($data = NULL) {
         \GPBMetadata\PlugnmeetNatsMsg::initOnce();
         parent::__construct($data);
     }
