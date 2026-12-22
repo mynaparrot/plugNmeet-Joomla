@@ -1,5 +1,31 @@
 # Changelog
 
+## [3.3.0](https://github.com/mynaparrot/plugNmeet-Joomla/compare/v3.2.2...v3.3.0) (2026-12-21)
+
+
+### Features
+
+* 1-on-1 AI agent ([1ae4437](https://github.com/mynaparrot/plugNmeet-Joomla/commit/1ae4437b419379e6b9ed68e168cc4222a9039f3f))
+
+
+### Bug Fixes
+
+* added custom `JoomlaHttpClient` using `HttpFactory` ([d575ac3](https://github.com/mynaparrot/plugNmeet-Joomla/commit/d575ac36ab8876aabdb44780302a26d8e5f008c9))
+* added missing translation ([ef3bb99](https://github.com/mynaparrot/plugNmeet-Joomla/commit/ef3bb99b8cc500a73f6da809a9228531b2d7bdcc))
+* added separate `Agent workspace tools` section ([158074f](https://github.com/mynaparrot/plugNmeet-Joomla/commit/158074f900d6d230e282411416c6dd7db8fb4103))
+* **AI:** save and submit previous_session_context with details ([f0a1257](https://github.com/mynaparrot/plugNmeet-Joomla/commit/f0a1257d268e87c84ea8d4ceb8abc4b7d8290544))
+* css adjustment ([3b9b91b](https://github.com/mynaparrot/plugNmeet-Joomla/commit/3b9b91baab50528cdd12574bcf88cd1509cbb94e))
+* CSS style of the room selection ([c94c295](https://github.com/mynaparrot/plugNmeet-Joomla/commit/c94c295d7f31349b8317aad71da9e4df80704404))
+* display `text_items` info ([1bfb3c6](https://github.com/mynaparrot/plugNmeet-Joomla/commit/1bfb3c6ade130d0eefd047abc0c70160436ab23e))
+* display server error message as well ([70bc435](https://github.com/mynaparrot/plugNmeet-Joomla/commit/70bc435c986ef0bfcd4c059c63f0e83cb07786a4))
+* harden recording access and component security ([49b95b2](https://github.com/mynaparrot/plugNmeet-Joomla/commit/49b95b265b77050f5afab6e10db7847e603d223c))
+* new Crowdin updates ([#43](https://github.com/mynaparrot/plugNmeet-Joomla/issues/43)) ([74b7163](https://github.com/mynaparrot/plugNmeet-Joomla/commit/74b716304294508b2344ad3bcd1a42a335632466))
+* new Crowdin updates ([#49](https://github.com/mynaparrot/plugNmeet-Joomla/issues/49)) ([25f0b67](https://github.com/mynaparrot/plugNmeet-Joomla/commit/25f0b67bf83278400cd7d0fce09ab63cf098aaef))
+* new Crowdin updates ([#50](https://github.com/mynaparrot/plugNmeet-Joomla/issues/50)) ([4d44490](https://github.com/mynaparrot/plugNmeet-Joomla/commit/4d44490b6b5d7e435adaebc78b88045f8c616eac))
+* removed confusing string ([f8086fd](https://github.com/mynaparrot/plugNmeet-Joomla/commit/f8086fd87c77e7e4130537e67ebf00d93ca396b9))
+* removed unnecessary fields ([7069e26](https://github.com/mynaparrot/plugNmeet-Joomla/commit/7069e2656b814759de5ab18fedd53a389e9334fc))
+* whitelist client-supplied permission key in recording download checks ([2b14188](https://github.com/mynaparrot/plugNmeet-Joomla/commit/2b14188ac7938eb265aed78fd8f9afe6fffa0738))
+
 ## [3.2.2](https://github.com/mynaparrot/plugNmeet-Joomla/compare/v3.2.1...v3.2.2) (2026-10-27)
 
 
